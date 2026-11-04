@@ -123,6 +123,7 @@ export type Repository = {
     contextType: Conversation["contextType"];
     contextId: string;
     contextLabel: string;
+    subject: string;
     note: string;
   }): Promise<import("./result").ApiResult<Shell>>;
   sendMessage(conversationId: string, body: string, clientKey: string): Promise<import("./result").ApiResult<Shell>>;

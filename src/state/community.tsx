@@ -70,6 +70,7 @@ type CommunityValue = {
     contextType: World["conversations"][number]["contextType"];
     contextId: string;
     contextLabel: string;
+    subject: string;
     note: string;
   }) => Promise<string | null>;
   sendMessage: (conversationId: string, body: string, clientKey: string) => Promise<string | null>;

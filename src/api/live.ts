@@ -536,7 +536,7 @@ export function createLiveRepository(): Repository {
       return shell("/communication", { preference });
     },
     startConversation(input) {
-      return shell("/conversations", { targetId: input.targetId, note: input.note });
+      return shell("/conversations", { targetId: input.targetId, subject: input.subject, note: input.note });
     },
     sendMessage(conversationId, body, clientKey) {
       return shell("/conversations/message", { conversationId, body, clientKey });

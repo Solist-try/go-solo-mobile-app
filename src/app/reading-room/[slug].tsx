@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Share } from "react-native";
 import { Body, Button, Card, ErrorNote, Field, Muted, Screen, Subtitle, Title, TopBar } from "@/components/ui";
+import { readSavedSlugs, savedReadingKey } from "@/components/reading-library";
 import { useCommunity } from "@/state/community";
 
 function noteKey(userId: string, slug: string) {
@@ -17,7 +18,7 @@ export default function ReadingDetail() {
   const [note, setNote] = useState("");
   const [savedNote, setSavedNote] = useState("");
   const [kept, setKept] = useState<"account" | "phone" | "">("");
-  const [showSeed, setShowSeed] = useState(true);
+  const [savedArticle, setSavedArticle] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -44,6 +45,11 @@ export default function ReadingDetail() {
       cancel = true;
     };
   }, [user, reading, readingNote]);
+
+  useEffect(() => {
+    if (!user || !reading) return;
+    void readSavedSlugs(user.id).then((slugs) => setSavedArticle(slugs.includes(reading.slug)));
+  }, [user, reading]);
 
   if (!reading) {
     return (
@@ -122,24 +128,26 @@ export default function ReadingDetail() {
           </>
         )}
         <Button
-          label="Bring this to Campfire"
-          onPress={() => router.push(user ? `/campfire/new?reading=${article.slug}` : "/sign-in")}
+          label={savedArticle ? "Saved on this phone" : "Save this article"}
+          tone="quiet"
+          onPress={() => {
+            if (!user) {
+              router.push("/sign-in");
+              return;
+            }
+            void (async () => {
+              const slugs = await readSavedSlugs(user.id);
+              const next = savedArticle ? slugs.filter((item) => item !== article.slug) : [...slugs, article.slug];
+              await AsyncStorage.setItem(savedReadingKey(user.id), JSON.stringify(next));
+              setSavedArticle(!savedArticle);
+            })();
+          }}
         />
+        <Button label="Visit Campfire" onPress={() => router.push(user ? `/campfire/new?reading=${article.slug}` : "/sign-in")} />
         {waypoint ? (
-          <>
-            <Muted>Continue the conversation</Muted>
-            <Body>{waypoint.name}</Body>
-            <Muted>{waypoint.discussions === 1 ? "1 discussion" : `${waypoint.discussions} discussions`}</Muted>
-            <Button label="Take a seat" tone="quiet" onPress={() => router.push(`/waypoints/${waypoint.slug}`)} />
-          </>
+          <Button label="See Waypoint Discussions" tone="quiet" onPress={() => router.push(`/waypoints/${waypoint.slug}`)} />
         ) : null}
-        {showSeed ? (
-          <>
-            <Body>A seed is a tiny future. Would you like to grow something from this?</Body>
-            <Button label="Plant a seed" tone="quiet" onPress={() => router.push(user ? "/seeds" : "/sign-in")} />
-            <Button label="Maybe later" tone="quiet" onPress={() => setShowSeed(false)} />
-          </>
-        ) : null}
+        <Button label="Plant a Seed" tone="quiet" onPress={() => router.push(user ? "/seeds" : "/sign-in")} />
         <ErrorNote>{error}</ErrorNote>
       </Card>
     </Screen>

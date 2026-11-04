@@ -21,12 +21,16 @@ export default function MemberGarden() {
     <Screen>
       <TopBar back title="Garden" />
       <Title>A garden</Title>
-      <GardenBody profileId={id ?? ""} />
-      {decision?.allowed ? (
-        <Button label="Start a conversation" onPress={() => router.push(`/conversations/new?member=${id}`)} />
-      ) : decision ? (
-        <Muted>{decision.message}</Muted>
-      ) : null}
+      <GardenBody
+        profileId={id ?? ""}
+        afterWaypoint={
+          decision?.allowed ? (
+            <Button label="Start a conversation" onPress={() => router.push(`/conversations/new?member=${id}`)} />
+          ) : decision ? (
+            <Muted>{decision.message}</Muted>
+          ) : null
+        }
+      />
       {community.user && id && community.user.id !== id ? (
         <TextLink label="Block this member" onPress={() => void community.block(id)} />
       ) : null}

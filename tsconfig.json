@@ -15,6 +15,7 @@
   "exclude": [
     "node_modules",
     "src/domain/policy.test.ts",
-    "src/domain/media.test.ts"
+    "src/domain/media.test.ts",
+    "src/domain/letter.test.ts"
   ]
 }

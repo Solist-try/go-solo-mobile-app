@@ -7,7 +7,7 @@ export default function Join() {
   const { user, signUp, mode } = useCommunity();
   if (user && !user.emailVerified) return <Redirect href="/verify-email" />;
   if (user && !user.onboardingComplete) return <Redirect href="/onboarding" />;
-  if (user) return <Redirect href="/home" />;
+  if (user) return <Redirect href="/reading" />;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

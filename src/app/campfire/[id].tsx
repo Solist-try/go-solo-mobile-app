@@ -4,7 +4,6 @@ import { Body, Button, Card, ErrorNote, Field, Muted, Screen, TextLink, Title, T
 import { QuietPhoto } from "@/components/photo";
 import { emptyPhoto, photoHold, PhotoDraft, type PhotoState } from "@/components/photo-draft";
 import { RichText } from "@/components/rich-text";
-import { REACTIONS } from "@/domain/types";
 import { formatDay } from "@/domain/format";
 import { useCommunity } from "@/state/community";
 import { ReportBox } from "@/components/report-box";
@@ -26,7 +25,6 @@ export default function CampfireDetail() {
     );
   }
   const comments = community.shell.world.comments.filter((item) => item.targetType === "campfire" && item.targetId === post.id && !item.hidden);
-  const mine = community.shell.world.reactions.find((item) => item.userId === community.user?.id && item.targetId === post.id);
 
   return (
     <Screen>
@@ -39,14 +37,6 @@ export default function CampfireDetail() {
       <RichText value={post.body} />
       <QuietPhoto uri={post.imageUrl} alt={post.imageAlt} />
       {post.imageAlt ? <Muted>Photo: {post.imageAlt}</Muted> : null}
-      <Body>A named response, not a count.</Body>
-      {REACTIONS.map((reaction) => (
-        <TextLink
-          key={reaction.id}
-          label={mine?.kind === reaction.id ? `${reaction.label} · yours` : reaction.label}
-          onPress={() => void community.react("campfire", post.id, mine?.kind === reaction.id ? null : reaction.id)}
-        />
-      ))}
       {community.user?.role === "admin" ? (
         <Button
           label={post.pinned ? "Unpin" : "Pin as welcome"}

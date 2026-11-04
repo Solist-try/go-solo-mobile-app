@@ -4,6 +4,7 @@ import { Body, Button, Card, ErrorNote, Field, Muted, Screen, Title, TopBar } fr
 import { RichText } from "@/components/rich-text";
 import { ReportBox } from "@/components/report-box";
 import { createId } from "@/domain/format";
+import { packLetter, unpackLetter } from "@/domain/letter";
 import { useCommunity } from "@/state/community";
 
 export default function ConversationDetail() {
@@ -11,7 +12,8 @@ export default function ConversationDetail() {
   const community = useCommunity();
   const conversation = community.shell.world.conversations.find((item) => item.id === id);
   const member = community.user;
-  const [body, setBody] = useState(community.draft(`conversation:${id}`));
+  const [body, setBody] = useState(() => unpackLetter(community.draft(`conversation:${id}`)).body);
+  const [kept, setKept] = useState(false);
   const [error, setError] = useState("");
   if (!conversation || !member) {
     return (
@@ -27,8 +29,8 @@ export default function ConversationDetail() {
   return (
     <Screen>
       <TopBar back title="Conversation" />
-      <Title>{community.nameOf(other)}</Title>
-      <Muted>{conversation.contextLabel}</Muted>
+      <Title>{conversation.contextLabel || "A conversation"}</Title>
+      <Muted>With {community.nameOf(other)}</Muted>
       <Muted>{conversation.status}</Muted>
       {messages.map((message) => (
         <Card key={message.id}>
@@ -44,16 +46,36 @@ export default function ConversationDetail() {
       ) : null}
       {conversation.status === "accepted" ? (
         <>
-          <Field label="A note" value={body} onChangeText={setBody} multiline />
+          <Field label="Letter" value={body} onChangeText={setBody} placeholder="A few words, or a longer letter." multiline roomy />
+          <Muted>A short note is enough. **bold**, *italic*, a line starting with - or &gt;, and a plain link. No photos in a conversation.</Muted>
           <ErrorNote>{error}</ErrorNote>
+          {kept ? <Muted>Draft saved on this phone. It has not been sent, and no one is notified.</Muted> : null}
+          <Button
+            label="Save draft"
+            tone="quiet"
+            onPress={() => {
+              void community.saveDraft(`conversation:${id}`, packLetter({ subject: "", body }));
+              setKept(true);
+              setError("");
+            }}
+          />
+          <Button
+            label="Delete draft"
+            tone="quiet"
+            onPress={() => {
+              setBody("");
+              setKept(false);
+              void community.clearDraft(`conversation:${id}`);
+            }}
+          />
           <Button
             label="Send"
             onPress={async () => {
-              await community.saveDraft(`conversation:${id}`, body);
               const message = await community.sendMessage(conversation.id, body, createId());
               if (message) setError(message);
               else {
                 setBody("");
+                setKept(false);
                 await community.clearDraft(`conversation:${id}`);
               }
             }}

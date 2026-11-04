@@ -17,14 +17,16 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: colors.inkSoft,
         tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.border, minHeight: 64 },
         tabBarIcon: () => null,
-        tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 12 },
+        tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11 },
       }}
     >
+      <Tabs.Screen name="reading" options={{ title: "Reading" }} />
       <Tabs.Screen name="home" options={{ title: "Home" }} />
       <Tabs.Screen name="campfire" options={{ title: "Campfire" }} />
       <Tabs.Screen name="waypoints" options={{ title: "Waypoints" }} />
-      <Tabs.Screen name="out-there" options={{ title: "Out There" }} />
-      <Tabs.Screen name="garden" options={{ title: "My Garden" }} />
+      <Tabs.Screen name="conversations" options={{ title: "Conversations" }} />
+      <Tabs.Screen name="garden" options={{ title: "Garden" }} />
+      <Tabs.Screen name="out-there" options={{ href: null }} />
     </Tabs>
   );
 }

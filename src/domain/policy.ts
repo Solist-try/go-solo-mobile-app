@@ -76,20 +76,34 @@ export function parseSessionWindow(starts: string, ends: string, now = Date.now(
 
 export type PushKind = "message" | "request" | "seed" | "skill" | "same" | "reply" | "session" | "notice";
 
-export function pushCopy(kind: PushKind): { title: string; body: string } {
+function speaker(name?: string): string {
+  const trimmed = (name ?? "").replace(/\s+/g, " ").trim();
+  if (!trimmed || trimmed.length > 40 || /[<>]/.test(trimmed)) return "";
+  return trimmed;
+}
+
+export function pushCopy(
+  kind: PushKind,
+  name?: string,
+  place?: "campfire" | "story" | "waypoint",
+): { title: string; body: string } {
+  const who = speaker(name);
+  const person = who || "Someone";
   switch (kind) {
     case "message":
-      return { title: "Go Solo", body: "There is a new note in a conversation." };
+      return { title: "Go Solo", body: who ? `${who} wrote in a conversation.` : "You have a new conversation." };
     case "request":
-      return { title: "Go Solo", body: "Someone would like to start a conversation." };
+      return { title: "Go Solo", body: `${person} would like to start a conversation.` };
     case "seed":
-      return { title: "Go Solo", body: "Someone offered support." };
+      return { title: "Go Solo", body: who ? `${who} offered support for your Seed.` : "Someone offered support." };
     case "skill":
-      return { title: "Go Solo", body: "Someone is interested in a skill swap." };
+      return { title: "Go Solo", body: `${person} is interested in a skill swap.` };
     case "same":
-      return { title: "Go Solo", body: "There is news about an introduction." };
-    case "reply":
-      return { title: "Go Solo", body: "Someone replied to something you shared." };
+      return { title: "Go Solo", body: who ? `${who} is growing the same thing.` : "There is news about an introduction." };
+    case "reply": {
+      const where = place === "story" ? "around Out There" : place === "waypoint" ? "in a waypoint discussion" : "around the Campfire";
+      return { title: "Go Solo", body: `${person} replied ${where}.` };
+    }
     case "session":
       return { title: "Go Solo", body: "A session you both accepted is coming up." };
     case "notice":

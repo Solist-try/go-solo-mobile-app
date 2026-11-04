@@ -11,7 +11,7 @@ export default function SignIn() {
   const [pending, setPending] = useState(false);
   if (user && !user.emailVerified) return <Redirect href="/verify-email" />;
   if (user && !user.onboardingComplete) return <Redirect href="/onboarding" />;
-  if (user) return <Redirect href="/home" />;
+  if (user) return <Redirect href="/reading" />;
 
   async function submit() {
     setPending(true);

@@ -6,7 +6,7 @@ export default function Welcome() {
   const { user, content, mode, offline } = useCommunity();
   if (user && !user.emailVerified) return <Redirect href="/verify-email" />;
   if (user && !user.onboardingComplete) return <Redirect href="/onboarding" />;
-  if (user) return <Redirect href="/home" />;
+  if (user) return <Redirect href="/reading" />;
   const copy = content.mobile!;
 
   return (

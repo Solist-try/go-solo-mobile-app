@@ -109,13 +109,19 @@ function throttle() {
   return true;
 }
 
-function notify(targetId: string, kind: Parameters<typeof pushCopy>[0], href?: string) {
+function notify(
+  targetId: string,
+  kind: Parameters<typeof pushCopy>[0],
+  href?: string,
+  name?: string,
+  place?: "campfire" | "story" | "waypoint",
+) {
   const target = world.profiles.find((item) => item.id === targetId);
   if (!target) return;
   const prefs = target.notificationPrefs;
   if (!pushAllowed(prefs, kind, false)) return;
   if (kind === "reply" && !target.notifyReplies) return;
-  const copy = pushCopy(kind);
+  const copy = pushCopy(kind, name, place);
   world.notifications.unshift({
     id: createId(),
     userId: targetId,
@@ -328,7 +334,7 @@ export function createPreviewRepository(): Repository {
         status: "offered",
         createdAt: new Date().toISOString(),
       });
-      notify(row.userId, "seed", "/garden");
+      notify(row.userId, "seed", "/garden", gate.data.displayName);
       return done();
     },
     async saveGrowing(seeds: LifeSeed[]) {
@@ -436,7 +442,9 @@ export function createPreviewRepository(): Repository {
         imageAlt,
         createdAt: new Date().toISOString(),
       });
-      if (target.authorId !== gate.data.id) notify(target.authorId, "reply", `/${targetType}/${targetId}`);
+      if (target.authorId !== gate.data.id) {
+        notify(target.authorId, "reply", `/${targetType}/${targetId}`, gate.data.displayName, targetType === "campfire" ? "campfire" : "story");
+      }
       return done();
     },
     async react(targetType, targetId, kind) {
@@ -555,6 +563,8 @@ export function createPreviewRepository(): Repository {
       if (!gate.ok) return gate;
       const decision = contactBetween(world, gate.data.id, input.targetId);
       if (!decision.allowed) return fail("forbidden", decision.message);
+      const subject = input.subject.trim();
+      if (!subject) return fail("validation", "Please add a short subject.");
       if (!input.note.trim()) return fail("validation", "Write a short opening note.");
       const existing = world.conversations.find(
         (item) =>
@@ -569,7 +579,7 @@ export function createPreviewRepository(): Repository {
         id,
         contextType: input.contextType,
         contextId: input.contextId,
-        contextLabel: input.contextLabel,
+        contextLabel: subject,
         requesterId: gate.data.id,
         recipientId: input.targetId,
         status: "request",
@@ -584,7 +594,7 @@ export function createPreviewRepository(): Repository {
         body: input.note.trim(),
         createdAt: new Date().toISOString(),
       });
-      notify(input.targetId, "request", `/conversations/${id}`);
+      notify(input.targetId, "request", `/conversations/${id}`, gate.data.displayName);
       return done();
     },
     async sendMessage(conversationId, body, clientKey) {
@@ -614,7 +624,7 @@ export function createPreviewRepository(): Repository {
       });
       conversation.updatedAt = new Date().toISOString();
       const muted = conversation.mutedBy.includes(other);
-      if (!muted) notify(other, "message", `/conversations/${conversationId}`);
+      if (!muted) notify(other, "message", `/conversations/${conversationId}`, gate.data.displayName);
       return done();
     },
     async chooseInteraction(conversationId, choice, phrase) {

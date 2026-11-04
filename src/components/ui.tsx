@@ -125,6 +125,7 @@ export function Field({
   onChangeText,
   secure = false,
   multiline = false,
+  roomy = false,
   placeholder,
   ...rest
 }: {
@@ -133,6 +134,7 @@ export function Field({
   onChangeText: (value: string) => void;
   secure?: boolean;
   multiline?: boolean;
+  roomy?: boolean;
   placeholder?: string;
 } & Omit<TextInputProps, "value" | "onChangeText" | "secureTextEntry" | "multiline">) {
   return (
@@ -148,7 +150,7 @@ export function Field({
         autoCapitalize={secure ? "none" : "sentences"}
         autoCorrect={!secure}
         accessibilityLabel={label}
-        style={[styles.input, multiline && styles.area]}
+        style={[styles.input, multiline && styles.area, roomy && styles.letter]}
         {...rest}
       />
     </View>
@@ -261,6 +263,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   area: { minHeight: 140, textAlignVertical: "top" },
+  letter: { minHeight: 220 },
   card: { borderRadius: 28, padding: 22, gap: 10 },
   section: { gap: 12, marginTop: 12 },
   sectionTitle: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 34, color: colors.ink },

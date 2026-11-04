@@ -253,6 +253,24 @@ function api_text(string $key, int $max = 5000): string
     return api_field($key, $max);
 }
 
+function api_speaker(int $userId): string
+{
+    if (!function_exists('display_name_of')) {
+        return '';
+    }
+    $name = trim((string) preg_replace('/\s+/', ' ', (string) display_name_of($userId)));
+    if ($name === '' || strlen($name) > 80 || str_contains($name, '<')) {
+        return '';
+    }
+    return $name;
+}
+
+function api_named(int $userId, string $withName, string $plain): string
+{
+    $name = api_speaker($userId);
+    return $name === '' ? $plain : $name . $withName;
+}
+
 function api_field(string $key, int $max = 5000): string
 {
     $value = $_POST[$key] ?? null;
@@ -718,6 +736,11 @@ function api_seed_support(): void
         api_fail(403, 'forbidden', 'A private conversation is not available right now.');
     }
     talk_create('seed', 'growing', $id, (string) $subject['label'], (string) $subject['note'], (int) $user['id'], (int) $subject['other'], $note);
+    notify(
+        (int) $subject['other'],
+        api_named((int) $user['id'], ' offered support for your Seed.', 'Someone offered support.'),
+        '/conversations'
+    );
     api_ok(api_shell());
 }
 
@@ -1326,7 +1349,17 @@ function api_comment(): void
         api_unlink_upload((string) $path);
     }
     if ((int) $parent['user_id'] !== (int) $user['id']) {
-        notify((int) $parent['user_id'], 'Someone replied.', '/' . ($commentType === 'story' ? 'out-there/' . $id : 'campfire/' . $id));
+        if ($commentType === 'story') {
+            $line = api_named((int) $user['id'], ' replied around Out There.', 'Someone replied around Out There.');
+            $href = '/out-there/' . $id;
+        } elseif ($commentType === 'waypoint') {
+            $line = api_named((int) $user['id'], ' replied in a waypoint discussion.', 'Someone replied in a waypoint discussion.');
+            $href = '/waypoints';
+        } else {
+            $line = api_named((int) $user['id'], ' replied around the Campfire.', 'Someone replied around the Campfire.');
+            $href = '/campfire/' . $id;
+        }
+        notify((int) $parent['user_id'], $line, $href);
     }
     api_ok(api_shell());
 }
@@ -1442,8 +1475,12 @@ function api_conversation(): void
         api_fail(503, 'unavailable', 'Conversations are not on this house yet.');
     }
     $other = (int) api_text('targetId', 20);
-    $note = api_text('note', 2000);
-    if ($note === '') {
+    $letterSubject = clip(sanitize_writing(api_text('subject', 160)), 160);
+    $note = sanitize_writing(api_text('note', 2000));
+    if ($letterSubject === '') {
+        api_fail(422, 'validation', 'Please add a short subject.');
+    }
+    if ($note === '' || (function_exists('writing_is_empty') && writing_is_empty($note))) {
         api_fail(422, 'validation', 'An opening note needs a few words.');
     }
     $context = talk_shared_context((int) $user['id'], $other);
@@ -1465,11 +1502,22 @@ function api_conversation(): void
         (string) $context['type'],
         (string) $context['kind'],
         (int) $context['id'],
-        (string) $subject['label'],
+        $letterSubject,
         (string) $subject['note'],
         (int) $user['id'],
         $other,
         $note
+    );
+    $created = one(
+        'SELECT c.id FROM conversations c
+         INNER JOIN conversation_participants p ON p.conversation_id = c.id AND p.user_id = ?
+         WHERE c.opened_by = ? ORDER BY c.id DESC LIMIT 1',
+        [$other, (int) $user['id']]
+    );
+    notify(
+        $other,
+        api_named((int) $user['id'], ' would like to start a conversation.', 'Someone would like to start a conversation.'),
+        $created ? '/conversations/' . (int) $created['id'] : '/conversations'
     );
     api_ok(api_shell());
 }
@@ -1507,7 +1555,7 @@ function api_message(): void
     }
     $other = talk_other($id, (int) $user['id']);
     if ($other > 0) {
-        notify($other, 'There is a new note in a conversation.', '/conversations/' . $id);
+        notify($other, api_named((int) $user['id'], ' wrote in a conversation.', 'You have a new conversation.'), '/conversations/' . $id);
     }
     api_ok(api_shell());
 }
@@ -1542,7 +1590,7 @@ function api_conversation_choice(): void
             [$id, $mine, $phrase]
         );
         if ($other > 0) {
-            notify($other, 'There is a new note in a conversation.', '/conversations/' . $id);
+            notify($other, api_named($mine, ' wrote in a conversation.', 'You have a new conversation.'), '/conversations/' . $id);
         }
     }
     if ($choice === 'space') {

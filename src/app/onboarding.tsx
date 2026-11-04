@@ -20,7 +20,7 @@ export default function Onboarding() {
   const [pending, setPending] = useState(false);
 
   if (!user) return <Redirect href="/sign-in" />;
-  if (user.onboardingComplete) return <Redirect href="/home" />;
+  if (user.onboardingComplete) return <Redirect href="/reading" />;
 
   async function saveStep(next: string, patch: Parameters<typeof updateProfile>[0] = {}) {
     setPending(true);
@@ -174,7 +174,7 @@ export default function Onboarding() {
             <Button label={copy.arriveCampfire} onPress={() => router.push("/campfire")} />
           </Card>
           <Button label={copy.arriveGarden} tone="quiet" onPress={() => router.push("/garden")} />
-          <Button label={copy.arriveReading} tone="quiet" onPress={() => router.push("/reading-room")} />
+          <Button label={copy.arriveReading} tone="quiet" onPress={() => router.push("/reading")} />
         </>
       ) : null}
       <ErrorNote>{error}</ErrorNote>
