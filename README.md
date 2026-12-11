@@ -8,7 +8,7 @@ Go Solo, Not Alone.
 
 The live website is the PHP application at [gosolo.co.network](https://gosolo.co.network). Members, writing, waypoints, and conversations already live in its SQL database. This app is another door into that house. It does not open a second database, and the phone never connects to SQL.
 
-The audit of that house is [docs/mobile/current-architecture-audit.md](docs/mobile/current-architecture-audit.md). The client choice is [docs/mobile/architecture-decision.md](docs/mobile/architecture-decision.md). Home is a finite companion, described in [docs/mobile/companion.md](docs/mobile/companion.md).
+The full description of the iPhone and Android app is [docs/APP.md](docs/APP.md). The audit of the house is [docs/mobile/current-architecture-audit.md](docs/mobile/current-architecture-audit.md). The client choice is [docs/mobile/architecture-decision.md](docs/mobile/architecture-decision.md). Home is a finite companion, described in [docs/mobile/companion.md](docs/mobile/companion.md).
 
 ```
 iOS app
