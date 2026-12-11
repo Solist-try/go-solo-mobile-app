@@ -4,6 +4,7 @@ import {
   bothAgreedToAnotherSession,
   continuationIsNeutral,
   conversationLife,
+  conversationLifeLabel,
   decideContact,
   peopleOnSimilarPaths,
   pushCopy,
@@ -124,13 +125,13 @@ test("a session window has to be chosen, and it has to end", () => {
   assert.equal(parseSessionWindow("2026-10-18 15:00", "2026-10-20 15:00", now), null);
 });
 
-test("a conversation is new, open, or closed", () => {
+test("a conversation is waiting, open, or closed", () => {
   assert.equal(conversationLife("request"), "new");
   assert.equal(conversationLife("accepted"), "open");
-  assert.equal(conversationLife("space"), "open");
-  assert.equal(conversationLife("declined"), "closed");
   assert.equal(conversationLife("closed"), "closed");
-  assert.equal(conversationLife("archived"), "closed");
+  assert.equal(conversationLifeLabel("new"), "Waiting");
+  assert.equal(conversationLifeLabel("open"), "Open");
+  assert.equal(conversationLifeLabel("closed"), "Closed");
 });
 
 test("similar paths are shared participation, not the whole house", () => {

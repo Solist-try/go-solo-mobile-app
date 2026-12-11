@@ -328,7 +328,7 @@ export type AppNotification = {
   category?: string;
 };
 
-export type ConversationStatus = "request" | "accepted" | "declined" | "closed" | "archived" | "space";
+export type ConversationStatus = "request" | "accepted" | "closed";
 
 export type Conversation = {
   id: string;

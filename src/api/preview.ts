@@ -569,7 +569,6 @@ export function createPreviewRepository(): Repository {
       if (!input.note.trim()) return fail("validation", "Write a short opening note.");
       const existing = world.conversations.find(
         (item) =>
-          item.status !== "declined" &&
           item.status !== "closed" &&
           ((item.requesterId === gate.data.id && item.recipientId === input.targetId) ||
             (item.requesterId === input.targetId && item.recipientId === gate.data.id)),
@@ -635,7 +634,7 @@ export function createPreviewRepository(): Repository {
       if (!conversation) return fail("not_found", "That conversation is not here.");
       const mine = conversation.requesterId === gate.data.id || conversation.recipientId === gate.data.id;
       if (!mine) return fail("forbidden", "You do not have access to that.");
-      if (choice === "decline") conversation.status = "declined";
+      if (choice === "decline") conversation.status = "closed";
       else if (choice === "space") {
         gate.data.takingSpace = true;
       } else if (conversation.status === "request" && conversation.recipientId === gate.data.id) {

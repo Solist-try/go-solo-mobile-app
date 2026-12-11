@@ -84,6 +84,7 @@ export function defaultMobileCopy(): MobileCopy {
       "keep-in-touch": "Let’s keep in touch. There’s no need to arrange anything right now, but I’d be happy to leave the door open.",
       space: "I’m taking a little space. Thank you for the time we’ve shared. I’m stepping back from new or ongoing conversations for now.",
       decline: "Thank you for reaching out. I don’t think I’d like to continue, but I’m glad our paths crossed. I wish you well.",
+      "not-at-this-time": "Not at this time. Thank you for reaching out. The timing isn’t right, and that doesn’t make anyone lesser.",
     },
     pinnedLabels: {
       campfire: "Welcome Note",

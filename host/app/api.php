@@ -1589,6 +1589,12 @@ function api_conversation_choice(): void
     if ($choice === 'decline' && talk_status($conversation) === 'requested' && (int) $conversation['opened_by'] !== $mine) {
         talk_forget_notes($id);
         exec_sql('UPDATE conversations SET status = ? WHERE id = ?', ['declined', $id]);
+        if (!writing_is_empty($phrase)) {
+            exec_sql(
+                'INSERT INTO conversation_messages (conversation_id, user_id, body, created_at) VALUES (?, ?, ?, NOW())',
+                [$id, $mine, $phrase]
+            );
+        }
         api_ok(api_shell());
     }
     if (!talk_can_reply($conversation, $mine)) {
@@ -1614,9 +1620,6 @@ function api_conversation_flag(): void
     $user = api_member();
     $id = (int) api_text('conversationId', 20);
     $flag = api_text('flag', 20);
-    if ($flag === 'archive' || $flag === 'restore') {
-        api_fail(422, 'validation', 'A conversation is new, open, or closed.');
-    }
     $map = ['mute' => 'mute', 'unmute' => 'unmute', 'close' => 'close'];
     $conversation = talk_load($id);
     if (!$conversation || !isset($map[$flag]) || !talk_participant($id, (int) $user['id'])) {
@@ -2029,9 +2032,9 @@ function api_world(int $viewer): array
         $rooms = q(
             'SELECT c.id FROM conversations c
              JOIN conversation_participants p ON p.conversation_id = c.id
-             WHERE p.user_id = ? AND c.status <> ?
+             WHERE p.user_id = ?
              ORDER BY c.id DESC LIMIT 40',
-            [$viewer, 'declined']
+            [$viewer]
         );
         foreach ($rooms as $room) {
             $loaded = talk_load((int) $room['id']);
@@ -2040,7 +2043,7 @@ function api_world(int $viewer): array
             }
             $other = talk_other((int) $loaded['id'], $viewer);
             $status = talk_status($loaded);
-            $mapped = $status === 'requested' ? 'request' : ($status === 'declined' ? 'declined' : ($status === 'closed' ? 'closed' : 'accepted'));
+            $mapped = $status === 'requested' ? 'request' : (($status === 'declined' || $status === 'closed') ? 'closed' : 'accepted');
             $conversations[] = [
                 'id' => (string) $loaded['id'],
                 'contextType' => 'direct',
@@ -2053,16 +2056,14 @@ function api_world(int $viewer): array
                 'createdAt' => api_time((string) $loaded['created_at']),
                 'updatedAt' => api_time((string) $loaded['created_at']),
             ];
-            if ($status !== 'declined') {
-                foreach (talk_messages((int) $loaded['id']) as $message) {
-                    $messages[] = [
-                        'id' => (string) $message['id'],
-                        'conversationId' => (string) $loaded['id'],
-                        'authorId' => (string) $message['user_id'],
-                        'body' => (string) $message['body'],
-                        'createdAt' => api_time((string) $message['created_at']),
-                    ];
-                }
+            foreach (talk_messages((int) $loaded['id']) as $message) {
+                $messages[] = [
+                    'id' => (string) $message['id'],
+                    'conversationId' => (string) $loaded['id'],
+                    'authorId' => (string) $message['user_id'],
+                    'body' => (string) $message['body'],
+                    'createdAt' => api_time((string) $message['created_at']),
+                ];
             }
             if (!empty($loaded['expires_at'])) {
                 $sessions[] = [

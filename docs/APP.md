@@ -224,18 +224,15 @@ A member does not need a hidden address, a steward’s tool, or knowledge of the
 
 ### Lifecycle
 
-A conversation is New, Open, or Closed. There is no archive, no archived list, and no archive count.
+A conversation is New, Open, or Closed. The screen always says which. New is shown as **Waiting**. A member sees Waiting, Open, or Closed.
 
-**New.** This is the request, and it includes the first letter. The other person can read that letter before deciding. The reply box is not on the screen. A reply does not accept the request. There is one acceptance, and it is the Accept button.
+**Waiting.** The request exists, and the first letter exists. The other person may Accept, Decline, or say Not at this time. The reply box is not on the screen. A reply does not accept the request. Accept is the only way a conversation becomes Open.
 
-A New request may be Accepted, Declined, or answered Not at this time.
+Decline and Not at this time both refuse the request. Both move it to Closed. The reply box stays hidden. The first letter stays readable. The difference is the sentence. Decline is a clear no. Not at this time is a softer no. The state is the same.
 
-- Accept is the only way it becomes Open.
-- Decline and Not at this time both refuse it. They use the same refusal. Neither opens the conversation, neither shows the reply box, and neither is a second way in. The first letter stays readable. The conversation is then Closed.
+**Open.** The request has been accepted. The reply box is here, and the conversation can continue. Keep in touch, Take a little space, Mute, and Close are actions. They are not states. Keep in touch and Take a little space leave the conversation Open. Mute leaves it Open and quiets the notes. Close moves it to Closed.
 
-**Open.** The reply box appears only here. A member may continue, keep in touch, or take a little space. Those are pauses inside an open conversation. They are not extra states. Either person may Close it.
-
-**Closed.** The history remains. The letters stay readable. The reply box is gone. Refusing a request and closing an open conversation both end here. They use different sentences. Neither is an archive.
+**Closed.** The conversation is finished. The history stays visible. The messages stay readable. The reply controls disappear. The conversation stays part of the shared history. A refused request and a finished correspondence are both Closed. The sentences differ. The state does not.
 
 ### The composer
 
@@ -281,7 +278,7 @@ A draft stays on the phone. It does not notify the other person. It does not ope
 
 ### After it exists
 
-The other person can accept, decline, or say not at this time. An open conversation can be continued, kept in occasional touch, given space, muted, or closed. Either person can report it or block. The app does not archive a conversation.
+The other person can accept, decline, or say not at this time. On an open conversation a member can keep in touch, take a little space, mute, or close. Those are actions. Either person can report it or block. The screen says Waiting, Open, or Closed.
 
 A new request tells the other person, by name when the house has one: “Oliver would like to start a conversation.” A later letter says “Oliver wrote in a conversation,” or, with no usable name, “You have a new conversation.” The letter itself is not in that sentence.
 
@@ -289,7 +286,7 @@ A new request tells the other person, by name when the house has one: “Oliver 
 
 Continuation, a pause, and a close are all accepted. A member may continue, decline, or close without guilt.
 
-On a New request the buttons are Accept, Decline, and Not at this time. Decline and Not at this time both refuse the request. On an Open conversation the buttons are Keep in touch, Take a little space, and Close. The shorter lines stored with the house are still what those buttons send. The words below are the ones those moments should show.
+On a Waiting request the buttons are Accept, Decline, and Not at this time. Decline and Not at this time both close the request. They send different sentences. On an Open conversation the actions are Keep in touch, Take a little space, Mute, and Close. The words below are the ones those moments should show.
 
 To the person declining:
 
@@ -519,8 +516,8 @@ All of these are under `/api/v1`. Writes that change the community require a sig
 | `POST /skills`, `/same`, `/same/consent` | Skill swaps and SAME |
 | `POST /conversations` | Start a letter. Subject required. |
 | `POST /conversations/message` | Continue one |
-| `POST /conversations/choice` | Accept, decline, keep in touch, or take space |
-| `POST /conversations/flag` | Mute or close. The app does not archive. |
+| `POST /conversations/choice` | While Waiting: Accept opens it. Decline and Not at this time both close it, with different sentences. While Open: Keep in touch and Take a little space leave it Open. A reply does not accept a request. |
+| `POST /conversations/flag` | Mute, or Close. Mute leaves the conversation Open. Close sets Closed. |
 | `POST /reports` | Report |
 | `POST /blocks`, `/blocks/remove` | Block and unblock |
 | `POST /notices/read` | Mark notes read. A body with an href marks the notes that point at that item. An empty body marks the list. |
@@ -558,6 +555,8 @@ npm run typecheck
 A member should be able to do all of this without knowing how the house is built:
 
 Read an article. Join a discussion. Plant a Seed. Receive support. Discover another visible member. Start a conversation if that person allows it. Accept or decline a request. Close a conversation. Receive a note. Mark it read, by opening it or by saying so. Come back later.
+
+On every conversation the screen says Waiting, Open, or Closed.
 
 ## The role of the app
 

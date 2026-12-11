@@ -184,17 +184,17 @@ export function conversationPair(conversation: Pick<Conversation, "requesterId" 
   return conversation.requesterId === userId || conversation.recipientId === userId;
 }
 
-/** The only conversation states. A pause stays Open. A refusal or a close is Closed. */
+/** Waiting, Open, or Closed. A pause from an older copy stays Open. */
 export type ConversationLife = "new" | "open" | "closed";
 
-export function conversationLife(status: Conversation["status"]): ConversationLife {
+export function conversationLife(status: string): ConversationLife {
   if (status === "request") return "new";
   if (status === "accepted" || status === "space") return "open";
   return "closed";
 }
 
 export function conversationLifeLabel(life: ConversationLife): string {
-  if (life === "new") return "New";
+  if (life === "new") return "Waiting";
   if (life === "open") return "Open";
   return "Closed";
 }

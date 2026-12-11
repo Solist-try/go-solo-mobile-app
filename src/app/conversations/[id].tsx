@@ -48,7 +48,17 @@ export default function ConversationDetail() {
         <>
           <Button label="Accept" onPress={() => void community.chooseInteraction(conversation.id, "continue")} />
           <Button label="Decline" tone="quiet" onPress={() => void community.chooseInteraction(conversation.id, "decline")} />
-          <Button label="Not at this time" tone="quiet" onPress={() => void community.chooseInteraction(conversation.id, "decline")} />
+          <Button
+            label="Not at this time"
+            tone="quiet"
+            onPress={() =>
+              void community.chooseInteraction(
+                conversation.id,
+                "decline",
+                community.content.mobile?.interaction["not-at-this-time"],
+              )
+            }
+          />
         </>
       ) : null}
       {life === "closed" ? <Muted>This conversation is closed. The letters stay here.</Muted> : null}
