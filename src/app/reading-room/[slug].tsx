@@ -123,7 +123,7 @@ export default function ReadingDetail() {
         ) : (
           <>
             <Field label="A private note" value={note} onChangeText={setNote} multiline />
-            <Muted>This stays with your account. It is not posted to the campfire.</Muted>
+            <Muted>Kept on this phone. If the house can store it, it is kept with your account. It is not posted.</Muted>
             <Button label="Save a note" tone="quiet" onPress={() => void saveNote()} />
           </>
         )}

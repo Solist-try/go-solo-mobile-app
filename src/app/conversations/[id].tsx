@@ -1,15 +1,18 @@
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
+import { useNoteRead } from "@/components/note-read";
 import { Body, Button, Card, ErrorNote, Field, Muted, Screen, Title, TopBar } from "@/components/ui";
 import { RichText } from "@/components/rich-text";
 import { ReportBox } from "@/components/report-box";
 import { createId } from "@/domain/format";
 import { packLetter, unpackLetter } from "@/domain/letter";
+import { conversationLife, conversationLifeLabel } from "@/domain/policy";
 import { useCommunity } from "@/state/community";
 
 export default function ConversationDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const community = useCommunity();
+  useNoteRead(id ? `/conversations/${id}` : undefined);
   const conversation = community.shell.world.conversations.find((item) => item.id === id);
   const member = community.user;
   const [body, setBody] = useState(() => unpackLetter(community.draft(`conversation:${id}`)).body);
@@ -26,25 +29,30 @@ export default function ConversationDetail() {
   const other = conversation.requesterId === member.id ? conversation.recipientId : conversation.requesterId;
   const messages = community.shell.world.messages.filter((item) => item.conversationId === conversation.id);
   const phrases = community.content.mobile!.interaction;
+  const life = conversationLife(conversation.status);
+  const waiting = life === "new" && conversation.recipientId === member.id;
   return (
     <Screen>
       <TopBar back title="Conversation" />
       <Title>{conversation.contextLabel || "A conversation"}</Title>
       <Muted>With {community.nameOf(other)}</Muted>
-      <Muted>{conversation.status}</Muted>
+      <Muted>{conversationLifeLabel(life)}</Muted>
       {messages.map((message) => (
         <Card key={message.id}>
           <Muted>{community.nameOf(message.authorId)}</Muted>
           <RichText value={message.body} />
         </Card>
       ))}
-      {conversation.status === "request" && conversation.recipientId === member.id ? (
+      {life === "new" && !waiting ? <Muted>Waiting for a response. The reply box appears after they accept.</Muted> : null}
+      {waiting ? (
         <>
           <Button label="Accept" onPress={() => void community.chooseInteraction(conversation.id, "continue")} />
+          <Button label="Decline" tone="quiet" onPress={() => void community.chooseInteraction(conversation.id, "decline")} />
           <Button label="Not at this time" tone="quiet" onPress={() => void community.chooseInteraction(conversation.id, "decline")} />
         </>
       ) : null}
-      {conversation.status === "accepted" ? (
+      {life === "closed" ? <Muted>This conversation is closed. The letters stay here.</Muted> : null}
+      {life === "open" ? (
         <>
           <Field label="Letter" value={body} onChangeText={setBody} placeholder="A few words, or a longer letter." multiline roomy />
           <Muted>A short note is enough. **bold**, *italic*, a line starting with - or &gt;, and a plain link. No photos in a conversation.</Muted>
@@ -82,7 +90,6 @@ export default function ConversationDetail() {
           />
           <Button label="Keep in touch" tone="quiet" onPress={() => void community.chooseInteraction(conversation.id, "keep-in-touch")} />
           <Button label="Take a little space" tone="quiet" onPress={() => void community.chooseInteraction(conversation.id, "space")} />
-          <Button label="Decline" tone="quiet" onPress={() => void community.chooseInteraction(conversation.id, "decline")} />
           <Muted>{phrases.space}</Muted>
         </>
       ) : null}
@@ -91,8 +98,7 @@ export default function ConversationDetail() {
         tone="quiet"
         onPress={() => void community.setConversationFlag(conversation.id, conversation.mutedBy.includes(member.id) ? "unmute" : "mute")}
       />
-      <Button label="Archive" tone="quiet" onPress={() => void community.setConversationFlag(conversation.id, "archive")} />
-      <Button label="Close" tone="quiet" onPress={() => void community.setConversationFlag(conversation.id, "close")} />
+      {life === "open" ? <Button label="Close" tone="quiet" onPress={() => void community.setConversationFlag(conversation.id, "close")} /> : null}
       <ReportBox targetType="conversation" targetId={conversation.id} />
       <Button label="Block" tone="quiet" onPress={() => void community.block(other)} />
     </Screen>

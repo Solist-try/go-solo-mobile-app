@@ -1,5 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
+import { useNoteRead } from "@/components/note-read";
 import { Body, Button, ErrorNote, Field, Muted, Screen, Title, TopBar } from "@/components/ui";
 import { seedAcceptsSupport } from "@/domain/policy";
 import { useCommunity } from "@/state/community";
@@ -7,6 +8,7 @@ import { useCommunity } from "@/state/community";
 export default function SeedDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const community = useCommunity();
+  useNoteRead(id ? `/seeds/${id}` : undefined);
   const seed = community.shell.seeds.find((item) => item.id === id);
   const planted = community.shell.world.userSeeds.find((item) => item.seedId === id && item.userId === community.user?.id);
   const [goal, setGoal] = useState(planted?.goal ?? "");

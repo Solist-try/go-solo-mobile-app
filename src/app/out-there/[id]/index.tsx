@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { Fragment, useState } from "react";
+import { useNoteRead } from "@/components/note-read";
 import { Body, Button, ErrorNote, Field, Muted, Screen, TextLink, Title, TopBar } from "@/components/ui";
 import { QuietPhoto } from "@/components/photo";
 import { emptyPhoto, photoHold, PhotoDraft, type PhotoState } from "@/components/photo-draft";
@@ -11,6 +12,7 @@ import { useCommunity } from "@/state/community";
 export default function StoryDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const community = useCommunity();
+  useNoteRead(id ? `/out-there/${id}` : undefined);
   const story = community.shell.world.stories.find((item) => item.id === id);
   const [reply, setReply] = useState("");
   const [photo, setPhoto] = useState<PhotoState>(emptyPhoto);

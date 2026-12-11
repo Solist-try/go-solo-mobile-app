@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
+import { useNoteRead } from "@/components/note-read";
 import { Body, Button, Card, Empty, Muted, Screen, TextLink, Title, TopBar } from "@/components/ui";
 import { formatDay } from "@/domain/format";
 import { useCommunity } from "@/state/community";
@@ -6,6 +7,7 @@ import { useCommunity } from "@/state/community";
 export default function WaypointDetail() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { shell, user, joinWaypoint, leaveWaypoint, content, nameOf, readings } = useCommunity();
+  useNoteRead(slug ? `/waypoints/${slug}` : undefined);
   const waypoint = shell.waypoints.find((item) => item.slug === slug || item.id === slug);
   if (!waypoint) {
     return (
@@ -56,7 +58,8 @@ export default function WaypointDetail() {
       ))}
       {user ? (
         <>
-          <Title>People sitting here</Title>
+          <Title>People Walking Similar Paths</Title>
+          <Muted>People sitting in this chair.</Muted>
           {people.map((person) => {
             const profile = shell.world.profiles.find((item) => item.id === person.userId);
             if (profile && !profile.showWaypoints && profile.id !== user.id) return null;

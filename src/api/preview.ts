@@ -334,7 +334,7 @@ export function createPreviewRepository(): Repository {
         status: "offered",
         createdAt: new Date().toISOString(),
       });
-      notify(row.userId, "seed", "/garden", gate.data.displayName);
+      notify(row.userId, "seed", `/seeds/${row.seedId}`, gate.data.displayName);
       return done();
     },
     async saveGrowing(seeds: LifeSeed[]) {
@@ -443,7 +443,8 @@ export function createPreviewRepository(): Repository {
         createdAt: new Date().toISOString(),
       });
       if (target.authorId !== gate.data.id) {
-        notify(target.authorId, "reply", `/${targetType}/${targetId}`, gate.data.displayName, targetType === "campfire" ? "campfire" : "story");
+        const href = targetType === "campfire" ? `/campfire/${targetId}` : `/out-there/${targetId}`;
+        notify(target.authorId, "reply", href, gate.data.displayName, targetType === "campfire" ? "campfire" : "story");
       }
       return done();
     },
@@ -636,7 +637,6 @@ export function createPreviewRepository(): Repository {
       if (!mine) return fail("forbidden", "You do not have access to that.");
       if (choice === "decline") conversation.status = "declined";
       else if (choice === "space") {
-        conversation.status = "space";
         gate.data.takingSpace = true;
       } else if (conversation.status === "request" && conversation.recipientId === gate.data.id) {
         conversation.status = "accepted";
@@ -663,8 +663,6 @@ export function createPreviewRepository(): Repository {
       }
       if (flag === "mute" && !conversation.mutedBy.includes(gate.data.id)) conversation.mutedBy.push(gate.data.id);
       if (flag === "unmute") conversation.mutedBy = conversation.mutedBy.filter((id) => id !== gate.data.id);
-      if (flag === "archive") conversation.status = "archived";
-      if (flag === "restore" && conversation.status === "archived") conversation.status = "accepted";
       if (flag === "close") conversation.status = "closed";
       return done();
     },
@@ -698,11 +696,13 @@ export function createPreviewRepository(): Repository {
       world.blocks = world.blocks.filter((item) => !(item.blockerId === gate.data.id && item.blockedId === blockedId));
       return done();
     },
-    async markNotifications() {
+    async markNotifications(href) {
       const gate = requireUser();
       if (!gate.ok) return gate;
       world.notifications.forEach((item) => {
-        if (item.userId === gate.data.id) item.read = true;
+        if (item.userId !== gate.data.id) return;
+        if (href && item.href !== href) return;
+        item.read = true;
       });
       return done();
     },

@@ -1,9 +1,11 @@
 import { router } from "expo-router";
+import { useNoteRead } from "@/components/note-read";
 import { Body, Card, Empty, Screen, TextLink, Title } from "@/components/ui";
 import { useCommunity } from "@/state/community";
 
 export function WaypointList({ back = false }: { back?: boolean }) {
   const { shell, content } = useCommunity();
+  useNoteRead("/waypoints");
   return (
     <Screen>
       {back ? <TextLink label="Back" onPress={() => router.back()} /> : null}

@@ -134,12 +134,12 @@ export type Repository = {
   ): Promise<import("./result").ApiResult<Shell>>;
   setConversationFlag(
     conversationId: string,
-    flag: "mute" | "unmute" | "archive" | "restore" | "close",
+    flag: "mute" | "unmute" | "close",
   ): Promise<import("./result").ApiResult<Shell>>;
   report(input: { targetType: Report["targetType"]; targetId: string; reason: string }): Promise<import("./result").ApiResult<Shell>>;
   block(userId: string): Promise<import("./result").ApiResult<Shell>>;
   unblock(userId: string): Promise<import("./result").ApiResult<Shell>>;
-  markNotifications(): Promise<import("./result").ApiResult<Shell>>;
+  markNotifications(href?: string): Promise<import("./result").ApiResult<Shell>>;
   dismissPin(targetType: DismissedPin["targetType"], targetId: string): Promise<import("./result").ApiResult<Shell>>;
   revealPins(): Promise<import("./result").ApiResult<Shell>>;
   stewardModerate(input: { kind: "campfire" | "story"; id: string; hidden?: boolean; pinned?: boolean }): Promise<import("./result").ApiResult<Shell>>;

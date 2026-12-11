@@ -556,8 +556,8 @@ export function createLiveRepository(): Repository {
     unblock(userId) {
       return shell("/blocks/remove", { userId });
     },
-    markNotifications() {
-      return shell("/notices/read", {});
+    markNotifications(href) {
+      return shell("/notices/read", href ? { href } : {});
     },
     dismissPin(targetType, targetId) {
       return shell("/pins/hide", { targetType, targetId });
