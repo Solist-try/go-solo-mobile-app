@@ -216,6 +216,20 @@ What another member can see follows that person’s own settings: whether waypoi
 
 Visible members may be contacted according to their communication preference. The house applies that preference. The three choices, and what counts as a shared context, are the ones under Who may be written to. The phone does not add a second rule.
 
+A letter can begin from a garden, from a member card, or from a place where the two people already share a real context. The garden has the action. On a Campfire card, an Out There card, a waypoint, or a seed, the name opens that garden, and offering support opens a conversation through the house. Those cards do not yet carry their own Start a conversation control.
+
+### The composer
+
+A new letter has a subject and a message. The screen offers Send the request, Save draft, and Delete draft. An open conversation offers Send, Save draft, and Delete draft. Leaving the screen is the back control. There is no second Cancel button.
+
+The subject, the placeholder, the validation line, the size of the writing area, and the formatting are the ones in The letter and Drafts below. One sentence and several paragraphs are both ordinary. Neither is the preferred length.
+
+### Read state
+
+A letter becomes read for the person who opened it. That mark is meant to last through a refresh and through signing out and back in, and to quiet that letter’s note. It does not tell the other person the letter was seen. There is no typing indicator and no online status.
+
+This build does not yet store a read time on each letter. Mark read, on the notes screen, marks the note list.
+
 ### The letter
 
 The subject starts empty. It is not filled with “Hello” or “Hi.” The placeholder is **What would you like to talk about?** The subject is required. Without it, the app says **Please add a short subject.**
@@ -250,6 +264,28 @@ The other person can accept or decline a request. An open conversation can be co
 
 A new request tells the other person, by name when the house has one: “Oliver would like to start a conversation.” A later letter says “Oliver wrote in a conversation,” or, with no usable name, “You have a new conversation.” The letter itself is not in that sentence.
 
+## Conversation culture
+
+Continuation, a pause, and a close are all accepted. A member may continue, decline, or close without guilt.
+
+The buttons on the screen today are Accept, Not at this time, Keep in touch, Take a little space, Decline, and Close. The shorter lines stored with the house are still what those buttons send. The words below are the ones those moments should show.
+
+To the person declining:
+
+Thank you for responding. Sometimes timing, energy, or circumstances don't align. That doesn't make anyone lesser.
+
+To the person who reached out:
+
+Thank you for being willing to reach out. Not every door opens. The courage to knock still matters.
+
+To the person closing:
+
+Some conversations continue. Some become occasional check-ins. Some come to a natural close. All of those outcomes are part of being human.
+
+To the other person, when it has closed:
+
+This conversation has come to a close. Some conversations continue, and some do not. Both are part of being human.
+
 ## Gardens
 
 A garden helps someone understand a person. It is not a demographic sort.
@@ -261,6 +297,24 @@ Age, gender, and family status are not fields. A member may mention them in the 
 Email is not shown on someone else’s garden. Hidden writing stays with the author or a steward. Another person’s garden shows only what the house already considers visible.
 
 “My Garden” is the member’s own life here, with links to Notes, Out There, editing the garden, Account, and Communication.
+
+## How members find one another
+
+Discovery is shared participation. It is not a social network.
+
+A member becomes visible through a garden they have left open, a waypoint they both sit, a seed they both tend, a shared interest, a support need, or a support offer. The profile settings in the next section decide what of that can be seen.
+
+The app does not add followers, following, friend requests, popularity rankings, member scores, suggested friends, or online status.
+
+## Profile visibility
+
+There is no separate public ranking, and no new switch beyond the choices the house already stores.
+
+Visible to members means the garden can be opened, and the parts that member chose to show are shown. Waypoints can be visible or hidden. Location can be visible or hidden. Who may start a conversation is their communication preference.
+
+Private means they are not offered as someone to write to, and the details they hid stay hidden. Choosing “No private conversations at this time,” hiding waypoints, or hiding location are those choices. Taking space closes new contact for a while.
+
+Participation does not depend on being discoverable. A member can still read, reflect, sit at a waypoint, plant a seed, speak at the Campfire, and tell a story.
 
 ## Notes
 
@@ -283,6 +337,22 @@ Never used: the body of a letter, the title of a seed, or a sensitive detail fro
 On this phone, a member can choose which rooms may leave a note: Conversations, Campfire, Waypoints, Seeds, Out There, and Community Notes. Those six switches stay on the device. They do not invent new columns in the database. The house still has its own mute for notices.
 
 Phone alerts are not sent. The lock screen therefore does not show a letter or a seed, because the app does not put one there. If a later build sends an alert, the sentence must stay the short one above.
+
+The question on this screen is: what does the house want me to see?
+
+A note may be any of these: support for a Seed, a Campfire reply, waypoint activity, an Out There reply, a conversation request, a new letter, a response to an introduction, a community note, or a Reading Room update. “Marge responded to your story.” is the same kind of sentence as the Campfire and Seed examples above.
+
+## Optional alerts
+
+This build does not ask for notification permission, does not set a home-screen badge, and does not send a push. The table for a later sender is already on the doorway, and the app does not call it.
+
+If a later build offers alerts, they stay optional. A member turns on only the rooms they want: Conversations, Campfire replies, Waypoint activity, Seed support, Out There responses, and Community Notes.
+
+A home-screen count, if one is ever shown, means there is life in the house. It does not mean anyone is falling behind.
+
+A lock-screen line never includes the letter, a seed description, a support request, or a sensitive personal detail. “You have a new conversation.” is enough. “Someone replied around the Campfire.” is enough when the name should stay off the lock screen. The note inside the app still uses the name, as Notes already says. The full letter, and the details of a support request, are not an alert.
+
+The app does not send “People miss you,” “Come back now,” “You’re missing activity,” or “You haven’t posted.”
 
 ## Photos
 
@@ -419,6 +489,10 @@ On a phone, `npm start` shows a QR code for Expo Go. `npm run ios` needs a Mac. 
 npm test
 npm run typecheck
 ```
+
+## The role of the app
+
+The app supports reading, reflection, participation, connection, action, and returning. It does not pressure anyone to be present. Its role is to quietly remind a member that the house is still there.
 
 ## Related notes in this repository
 
