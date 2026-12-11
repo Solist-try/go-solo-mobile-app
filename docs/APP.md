@@ -194,6 +194,28 @@ They are visible in the bottom bar and on every garden. On someone else’s gard
 
 The action is not buried.
 
+### Purpose
+
+A conversation is how two members stay in correspondence when there is a reason: support for a seed, a friendship that is already real, an introduction both people accepted, or a shared interest the house can see. The letter is the form. It is not a chat thread, a networking inbox, a dating exchange, or a social media message.
+
+### Discovery
+
+A member finds another person, and a reason to write, through the rooms that already exist.
+
+- A visible garden. **Start a conversation** sits under the name, the introduction, and the current waypoint.
+- A waypoint, when that member has chosen to show they sit there.
+- A seed that is open to support.
+- A Campfire post or reply the two people already share.
+- An Out There story or reply the two people already share.
+- A SAME introduction, after both people have consented.
+- A skill connection the house already holds.
+
+What another member can see follows that person’s own settings: whether waypoints are visible, whether location is visible, and who may start a conversation. Taking space, or a block, closes the path.
+
+### Starting a conversation
+
+Visible members may be contacted according to their communication preference. The house applies that preference. The three choices, and what counts as a shared context, are the ones under Who may be written to. The phone does not add a second rule.
+
 ### The letter
 
 The subject starts empty. It is not filled with “Hello” or “Hi.” The placeholder is **What would you like to talk about?** The subject is required. Without it, the app says **Please add a short subject.**
