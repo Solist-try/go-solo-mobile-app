@@ -259,7 +259,7 @@ function api_speaker(int $userId): string
         return '';
     }
     $name = trim((string) preg_replace('/\s+/', ' ', (string) display_name_of($userId)));
-    if ($name === '' || strlen($name) > 80 || str_contains($name, '<')) {
+    if ($name === '' || $name === 'A member' || $name === 'Someone' || strlen($name) > 80 || str_contains($name, '<')) {
         return '';
     }
     return $name;
@@ -738,7 +738,7 @@ function api_seed_support(): void
     talk_create('seed', 'growing', $id, (string) $subject['label'], (string) $subject['note'], (int) $user['id'], (int) $subject['other'], $note);
     notify(
         (int) $subject['other'],
-        api_named((int) $user['id'], ' offered support for your Seed.', 'Someone offered support.'),
+        api_named((int) $user['id'], ' offered support for your Seed.', 'Support was offered for your Seed.'),
         '/conversations'
     );
     api_ok(api_shell());
@@ -1350,13 +1350,13 @@ function api_comment(): void
     }
     if ((int) $parent['user_id'] !== (int) $user['id']) {
         if ($commentType === 'story') {
-            $line = api_named((int) $user['id'], ' replied around Out There.', 'Someone replied around Out There.');
+            $line = api_named((int) $user['id'], ' replied around Out There.', 'A reply is waiting around Out There.');
             $href = '/out-there/' . $id;
         } elseif ($commentType === 'waypoint') {
-            $line = api_named((int) $user['id'], ' replied in a waypoint discussion.', 'Someone replied in a waypoint discussion.');
+            $line = api_named((int) $user['id'], ' replied in a waypoint discussion.', 'A reply is waiting in a waypoint discussion.');
             $href = '/waypoints';
         } else {
-            $line = api_named((int) $user['id'], ' replied around the Campfire.', 'Someone replied around the Campfire.');
+            $line = api_named((int) $user['id'], ' replied around the Campfire.', 'A reply is waiting around the Campfire.');
             $href = '/campfire/' . $id;
         }
         notify((int) $parent['user_id'], $line, $href);
@@ -1516,7 +1516,7 @@ function api_conversation(): void
     );
     notify(
         $other,
-        api_named((int) $user['id'], ' would like to start a conversation.', 'Someone would like to start a conversation.'),
+        api_named((int) $user['id'], ' would like to start a conversation.', 'A new conversation request is waiting.'),
         $created ? '/conversations/' . (int) $created['id'] : '/conversations'
     );
     api_ok(api_shell());

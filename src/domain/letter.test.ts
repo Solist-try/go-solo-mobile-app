@@ -24,6 +24,10 @@ test("a lock-screen line names the person and leaves the letter out", () => {
   assert.equal(pushCopy("request", "Oliver").body, "Oliver would like to start a conversation.");
   assert.equal(pushCopy("seed", "Sara").body, "Sara offered support for your Seed.");
   assert.equal(pushCopy("message").body, "You have a new conversation.");
+  assert.equal(pushCopy("request").body, "A new conversation request is waiting.");
+  assert.equal(pushCopy("seed").body, "Support was offered for your Seed.");
+  assert.equal(pushCopy("reply", "A member", "campfire").body, "A reply is waiting around the Campfire.");
+  assert.equal(pushCopy("reply", "Someone", "story").body, "A reply is waiting around Out There.");
   const secret = "I saw your divorce Seed and the whole letter";
   assert.equal(pushCopy("message", secret).body.includes("divorce"), false);
   assert.ok(pushCopy("reply", "A".repeat(80), "campfire").body.length < 80);

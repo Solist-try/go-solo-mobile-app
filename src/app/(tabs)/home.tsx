@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import { Banner, Body, Card, Muted, Screen, Subtitle, TextLink, Title } from "@/components/ui";
+import { houseName } from "@/domain/policy";
 import { useCommunity } from "@/state/community";
 
 function hello(name: string) {
@@ -22,8 +23,13 @@ export default function Home() {
   const mine = new Set(world.campfire.filter((post) => post.authorId === user.id).map((post) => post.id));
   const reply = world.comments.find((comment) => comment.targetType === "campfire" && mine.has(comment.targetId) && comment.authorId !== user.id && !comment.hidden);
   const nearby = world.campfire.find((post) => !post.hidden && !dismissed.has(post.id) && (post.pinned || (waypoint && post.waypointId === waypoint.id)));
+  const replyName = reply ? houseName(nameOf(reply.authorId)) : "";
   const fire = reply
-    ? { label: `${nameOf(reply.authorId)} replied around the Campfire.`, href: `/campfire/${reply.targetId}` as const, title: "Open the reply" }
+    ? {
+        label: replyName ? `${replyName} replied around the Campfire.` : "A reply is waiting around the Campfire.",
+        href: `/campfire/${reply.targetId}` as const,
+        title: "Open the reply",
+      }
     : nearby
       ? { label: nearby.title || nearby.body.slice(0, 120), href: `/campfire/${nearby.id}` as const, title: "Open" }
       : null;
@@ -42,6 +48,8 @@ export default function Home() {
     readings[0];
   const request = world.conversations.find((item) => item.recipientId === user.id && item.status === "request");
   const note = [...world.messages].reverse().find((item) => item.authorId !== user.id);
+  const asker = request ? houseName(nameOf(request.requesterId)) : "";
+  const writer = note ? houseName(nameOf(note.authorId)) : "";
   const next = !growing && !planted
     ? { line: "A seed is a tiny future.", action: "Plant a seed", href: "/seeds" as const }
     : !waypoint
@@ -89,7 +97,13 @@ export default function Home() {
 
       <Card>
         <Muted>Conversation updates</Muted>
-        {request ? <Body>Someone would like to start a conversation.</Body> : note ? <Body>You have a new conversation.</Body> : <Body>No new note.</Body>}
+        {request ? (
+          <Body>{asker ? `${asker} would like to start a conversation.` : "A new conversation request is waiting."}</Body>
+        ) : note ? (
+          <Body>{writer ? `${writer} wrote in a conversation.` : "You have a new conversation."}</Body>
+        ) : (
+          <Body>No new note.</Body>
+        )}
         <TextLink label="Open conversations" onPress={() => router.push("/conversations")} />
         <TextLink label="Notes" onPress={() => router.push("/notifications")} />
       </Card>

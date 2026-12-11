@@ -503,9 +503,9 @@ export function createPreviewRepository(): Repository {
       };
       world.connections.unshift(connection);
       if (!decision.allowed && gate.data.communicationPreference) {
-        notify(input.toUserId, "skill", "/skill-swaps");
+        notify(input.toUserId, "skill", "/skill-swaps", gate.data.displayName);
       } else {
-        notify(input.toUserId, "skill", "/skill-swaps");
+        notify(input.toUserId, "skill", "/skill-swaps", gate.data.displayName);
       }
       return done();
     },
@@ -650,7 +650,7 @@ export function createPreviewRepository(): Repository {
         createdAt: new Date().toISOString(),
       });
       const other = conversation.requesterId === gate.data.id ? conversation.recipientId : conversation.requesterId;
-      notify(other, choice === "decline" ? "request" : "message", `/conversations/${conversationId}`);
+      notify(other, choice === "decline" ? "request" : "message", `/conversations/${conversationId}`, gate.data.displayName);
       return done();
     },
     async setConversationFlag(conversationId, flag) {

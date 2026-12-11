@@ -250,9 +250,12 @@ A note uses a real name when the house has one.
 
 Good: “Oliver replied around the Campfire.”  
 Good: “Sara offered support for your Seed.”  
-Good: “Someone would like to start a conversation.”
+Good: “Oliver would like to start a conversation.”
+
+When the house has no name it may show, the note still says what happened: “A reply is waiting around the Campfire.” “Support was offered for your Seed.” “A new conversation request is waiting.”
 
 Not used: “A member replied around the Campfire.”  
+Not used: “Someone offered support.”  
 Never used: the body of a letter, the title of a seed, or a sensitive detail from someone’s life. “I saw your divorce Seed…” is not a note this app will send.
 
 On this phone, a member can choose which rooms may leave a note: Conversations, Campfire, Waypoints, Seeds, Out There, and Community Notes. Those six switches stay on the device. They do not invent new columns in the database. The house still has its own mute for notices.
