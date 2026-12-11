@@ -176,7 +176,7 @@ The catalog is the house’s catalog, grouped by category. A member can plant on
 
 Support offered and support needed also live on the garden, as the help a member is glad to give and the help they are asking for.
 
-Seeds do not take photos. A support note opens a conversation through the house’s existing rules. The note that arrives for the other person says that someone offered support for their Seed. It does not include the seed’s title or the letter.
+Seeds do not take photos. A support note opens a conversation through the house’s existing rules. The note that arrives for the other person names them when the house may: “Sara offered support for your Seed.” With no usable name it says “Support was offered for your Seed.” It does not include the seed’s title or the letter.
 
 Skill swaps and SAME introductions are the website’s other practical rooms. They are in the app. They are not new participation loops. A SAME introduction does not open a conversation until both people consent.
 
