@@ -23,7 +23,7 @@ export default function Settings() {
       <Body>A few quiet controls.</Body>
       <Muted>Who may start a conversation</Muted>
       <Choice label="Anyone can start a conversation with me" selected={preference === "anyone"} onPress={() => void community.setCommunication("anyone")} />
-      <Choice label="Only through shared context" hint="Recommended" selected={preference === "contextual"} onPress={() => void community.setCommunication("contextual")} />
+      <Choice label="Only through shared context" selected={preference === "contextual"} onPress={() => void community.setCommunication("contextual")} />
       <Choice label="No private conversations at this time" selected={preference === "none"} onPress={() => void community.setCommunication("none")} />
       <Muted>Show location on your garden</Muted>
       <Button label={user.showLocation ? "Location is visible" : "Location is hidden"} tone="quiet" onPress={() => void community.updateProfile({ showLocation: !user.showLocation })} />

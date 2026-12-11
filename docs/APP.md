@@ -216,7 +216,9 @@ What another member can see follows that person’s own settings: whether waypoi
 
 Visible members may be contacted according to their communication preference. The house applies that preference. The three choices, and what counts as a shared context, are the ones under Who may be written to. The phone does not add a second rule.
 
-A letter can begin from a garden, from a member card, or from a place where the two people already share a real context. The garden has the action. On a Campfire card, an Out There card, a waypoint, or a seed, the name opens that garden, and offering support opens a conversation through the house. Those cards do not yet carry their own Start a conversation control.
+A letter can begin from a garden, from a member card, or from a place where the two people already share a real context. The garden has the action, in this order: name, introduction, current waypoint, **Start a conversation**, then the rest of the garden. On a Campfire card, an Out There card, a waypoint, or a seed, the name opens that garden, and offering support opens a conversation through the house. Those cards do not yet carry their own Start a conversation control.
+
+A member does not need a hidden address, a steward’s tool, or knowledge of the backend. The path is on the screen.
 
 ### The composer
 
@@ -232,7 +234,7 @@ This build does not yet store a read time on each letter. Mark read, on the note
 
 ### The letter
 
-The subject starts empty. It is not filled with “Hello” or “Hi.” The placeholder is **What would you like to talk about?** The subject is required. Without it, the app says **Please add a short subject.**
+The subject starts empty. It is not filled with “Hello” or “Hi,” or with any other greeting. The placeholder is **What would you like to talk about?** The subject is required. Without it, the app says **Please add a short subject.** The subject exists to communicate purpose.
 
 The writing area is tall enough for a few words or several paragraphs, about 220 points on a phone. A short note is enough. The size is there so length is not a constraint.
 
@@ -245,7 +247,7 @@ Not supported, and not offered on the screen: photos, attachments, GIFs, video, 
 The house decides. The choices are the website’s choices:
 
 - Anyone may start a conversation
-- Only through a shared context (the recommended default)
+- Only through a shared context
 - No private conversations at this time
 
 A shared context is something real both people already share: a growing seed open to support, a help request, a skill, a campfire post or a story both wrote on. Sharing a waypoint is not enough. A block overrides every preference. Taking space closes new contact without calling it permanent.
@@ -286,6 +288,8 @@ To the other person, when it has closed:
 
 This conversation has come to a close. Some conversations continue, and some do not. Both are part of being human.
 
+Closing is not deletion. The history remains. The messages stay readable. The reply controls disappear. Both people can see that it is closed. A closed conversation remains part of the shared history.
+
 ## Gardens
 
 A garden helps someone understand a person. It is not a demographic sort.
@@ -304,7 +308,9 @@ Discovery is shared participation. It is not a social network.
 
 A member becomes visible through a garden they have left open, a waypoint they both sit, a seed they both tend, a shared interest, a support need, or a support offer. The profile settings in the next section decide what of that can be seen.
 
-The app does not add followers, following, friend requests, popularity rankings, member scores, suggested friends, or online status.
+The app does not add followers, following, friend requests, popularity rankings, member scores, suggested friends, online indicators, or a social graph.
+
+That place is called **People Walking Similar Paths**. It is for understanding who is already nearby. It is not a network. A member who has chosen to be visible can be found there through a visible garden, a shared waypoint, a shared seed, support offered, support needed, or other shared participation.
 
 ## Profile visibility
 
@@ -331,8 +337,13 @@ Good: “Oliver would like to start a conversation.”
 When the house has no name it may show, the note still says what happened: “A reply is waiting around the Campfire.” “Support was offered for your Seed.” “A new conversation request is waiting.”
 
 Not used: “A member replied around the Campfire.”  
+Not used: “A member replied.”  
+Not used: “Someone responded.”  
+Not used: “A member offered support.”  
 Not used: “Someone offered support.”  
 Never used: the body of a letter, the title of a seed, or a sensitive detail from someone’s life. “I saw your divorce Seed…” is not a note this app will send.
+
+A note answers who, and what happened, without another tap.
 
 On this phone, a member can choose which rooms may leave a note: Conversations, Campfire, Waypoints, Seeds, Out There, and Community Notes. Those six switches stay on the device. They do not invent new columns in the database. The house still has its own mute for notices.
 
@@ -350,9 +361,15 @@ If a later build offers alerts, they stay optional. A member turns on only the r
 
 A home-screen count, if one is ever shown, means there is life in the house. It does not mean anyone is falling behind.
 
-A lock-screen line never includes the letter, a seed description, a support request, or a sensitive personal detail. “You have a new conversation.” is enough. “Someone replied around the Campfire.” is enough when the name should stay off the lock screen. The note inside the app still uses the name, as Notes already says. The full letter, and the details of a support request, are not an alert.
+A lock-screen line never includes the letter, a seed description, a support request, or a sensitive personal detail. Good lines: “Oliver replied around the Campfire.” “A new conversation is waiting.” “Someone offered support for your Seed.” The note inside the app still uses the name, as Notes already says. The full letter, and the details of a support request, are not an alert.
 
-The app does not send “People miss you,” “Come back now,” “You’re missing activity,” or “You haven’t posted.”
+The app does not send “People miss you,” “Come back now,” “You’re missing activity,” “You are missing activity,” or “You haven’t posted.” There is no guilt in an alert.
+
+## Activity awareness
+
+The app may show a count on the home-screen icon. The count is a quiet signal that new things have happened. It answers “there is life in the house.” It does not answer “you are behind.” It does not introduce urgency.
+
+The count may come from a new conversation request, a new letter, a Campfire reply, waypoint activity, seed support, an Out There reply, or a community note. It follows the same room choices as alerts. A room the member has turned off does not add to the count.
 
 ## Photos
 
@@ -382,6 +399,9 @@ Reasonably secure. Not military-grade. Not performative.
 | Draft protection | Drafts stay on the device and do not notify anyone. |
 | Notification preferences | Six on-phone switches, plus the house’s existing mute. |
 | No secrets in the app | No database password, no API secret, no host credential in the client. |
+| Conversation actions | The PHP backend authorizes every one. The app does not treat a visible profile as permission to write. |
+
+Before a conversation is allowed, the server checks who is signed in, who may be contacted, whether a shared context is required, whether either person has blocked the other, and the visibility rules. A visible profile alone is not authorization.
 
 Deleting an account requires the word `DELETE`, the same confirmation as the website. It is immediate. There is no grace period and no export file. The profile and the rows that belong to that member go with the account. A conversation that member opened is removed. A steward’s moderation record is not automatically erased. Mobile tokens are revoked because the account is gone.
 
@@ -493,6 +513,8 @@ npm run typecheck
 ## The role of the app
 
 The app supports reading, reflection, participation, connection, action, and returning. It does not pressure anyone to be present. Its role is to quietly remind a member that the house is still there.
+
+Every addition should strengthen one of those paths. No feature should exist only to increase engagement.
 
 ## Related notes in this repository
 

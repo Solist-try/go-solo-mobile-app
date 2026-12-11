@@ -152,12 +152,7 @@ export default function Onboarding() {
         <>
           <Title>Who may start a conversation?</Title>
           <Choice label="Anyone can start a conversation with me" selected={preference === "anyone"} onPress={() => setPreference("anyone")} />
-          <Choice
-            label="Only through shared context"
-            hint="Recommended"
-            selected={preference === "contextual"}
-            onPress={() => setPreference("contextual")}
-          />
+          <Choice label="Only through shared context" selected={preference === "contextual"} onPress={() => setPreference("contextual")} />
           <Choice
             label="No private conversations at this time"
             selected={preference === "none"}

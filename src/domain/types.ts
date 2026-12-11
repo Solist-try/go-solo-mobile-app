@@ -90,7 +90,7 @@ export const CHECK_IN_STYLES = [
 
 export const COMMUNICATION_CHOICES = [
   { id: "anyone", label: "Anyone can start a conversation with me", recommended: false },
-  { id: "contextual", label: "Only through shared context", recommended: true },
+  { id: "contextual", label: "Only through shared context", recommended: false },
   { id: "none", label: "No private conversations at this time", recommended: false },
 ] as const;
 
