@@ -21,6 +21,8 @@ It does not claim end-to-end encryption, anonymous communication, or encrypted p
 
 It does not send phone alerts. The tables for a later alert sender exist. This build does not ask for notification permission and does not register the phone.
 
+Current build: no push notifications. No application-icon badge count.
+
 ## The six ways to take part
 
 The app supports the participation that already exists on the website. It does not invent a seventh.
@@ -116,7 +118,7 @@ An article can be saved on this phone. That save is a list of article addresses 
 
 At the end of an article the question is: **What did this bring up for you?**
 
-A private note can be kept with the account. It is not posted to the Campfire. If the house does not have the reading-note table yet, the note stays on the phone and says so.
+A reading note follows one rule. It is saved on this phone. When the house can keep it, that same note is kept with the account, and the screen says it is saved with the account. When the house cannot, it stays on the phone, and the screen says so. It is not posted to the Campfire. There is not a second kind of reading note.
 
 Three ways onward, and no others:
 
@@ -160,7 +162,7 @@ Inside a waypoint, discussion belongs to people who sit there. A member can read
 
 Related Reading Room pieces appear only from a steward’s link.
 
-Sitting in the same waypoint is not, by itself, a reason to start a private conversation.
+Sitting in the same waypoint is not, by itself, a reason to start a private conversation. Taking part in the same discussion may create a shared context. Simply sitting in the chair does not.
 
 ## Out There
 
@@ -220,17 +222,31 @@ A letter can begin from a garden, from a member card, or from a place where the 
 
 A member does not need a hidden address, a steward’s tool, or knowledge of the backend. The path is on the screen.
 
+### Lifecycle
+
+A conversation is New, Open, or Closed. The screen always says which. New is shown as **Waiting**. A member sees Waiting, Open, or Closed.
+
+**Waiting.** The request exists, and the first letter exists. The other person may Accept, Decline, or say Not at this time. The reply box is not on the screen. A reply does not accept the request. Accept is the only way a conversation becomes Open.
+
+Decline and Not at this time both refuse the request. Both move it to Closed. The reply box stays hidden. The first letter stays readable. The difference is the sentence. Decline is a clear no. Not at this time is a softer no. The state is the same.
+
+**Open.** The request has been accepted. The reply box is here, and the conversation can continue. Keep in touch, Take a little space, Mute, and Close are actions. They are not states. Keep in touch and Take a little space leave the conversation Open. Mute leaves it Open and quiets the notes. Close moves it to Closed.
+
+**Closed.** The conversation is finished. The history stays visible. The messages stay readable. The reply controls disappear. The conversation stays part of the shared history. A refused request and a finished correspondence are both Closed. The sentences differ. The state does not.
+
 ### The composer
 
-A new letter has a subject and a message. The screen offers Send the request, Save draft, and Delete draft. An open conversation offers Send, Save draft, and Delete draft. Leaving the screen is the back control. There is no second Cancel button.
+A new letter has a subject and a message. The screen offers Send the request, Save draft, and Delete draft. That send creates a New request. It does not open the conversation.
+
+An Open conversation offers Send, Save draft, and Delete draft. Leaving the screen is the back control. There is no second Cancel button. A New or Closed conversation does not offer Send.
 
 The subject, the placeholder, the validation line, the size of the writing area, and the formatting are the ones in The letter and Drafts below. One sentence and several paragraphs are both ordinary. Neither is the preferred length.
 
 ### Read state
 
-A letter becomes read for the person who opened it. That mark is meant to last through a refresh and through signing out and back in, and to quiet that letter’s note. It does not tell the other person the letter was seen. There is no typing indicator and no online status.
+Opening a conversation marks that member’s notes that point at it as read. The mark lasts through a refresh and through signing out and back in. It does not tell the other person the letter was seen. There is no read receipt, no typing indicator, and no online status.
 
-This build does not yet store a read time on each letter. Mark read, on the notes screen, marks the note list.
+Mark read, on the notes screen, marks the notes listed there. Opening one conversation does not mark a note that points somewhere else.
 
 ### The letter
 
@@ -250,7 +266,7 @@ The house decides. The choices are the website’s choices:
 - Only through a shared context
 - No private conversations at this time
 
-A shared context is something real both people already share: a growing seed open to support, a help request, a skill, a campfire post or a story both wrote on. Sharing a waypoint is not enough. A block overrides every preference. Taking space closes new contact without calling it permanent.
+A shared context is something real both people already share: a growing seed open to support, a help request, a skill, a campfire post or a story both wrote on, or a discussion both took part in. Sharing a waypoint is not enough. Sitting in the same chair does not create a context. Writing in the same discussion may. A block overrides every preference. Taking space closes new contact without calling it permanent.
 
 The subject the member writes is stored in the conversation’s existing label. The house still records why the conversation was allowed.
 
@@ -262,7 +278,7 @@ A draft stays on the phone. It does not notify the other person. It does not ope
 
 ### After it exists
 
-The other person can accept or decline a request. An open conversation can be continued, kept in occasional touch, given space, declined, muted, archived, or closed. Either person can report it or block.
+The other person can accept, decline, or say not at this time. On an open conversation a member can keep in touch, take a little space, mute, or close. Those are actions. Either person can report it or block. The screen says Waiting, Open, or Closed.
 
 A new request tells the other person, by name when the house has one: “Oliver would like to start a conversation.” A later letter says “Oliver wrote in a conversation,” or, with no usable name, “You have a new conversation.” The letter itself is not in that sentence.
 
@@ -270,7 +286,7 @@ A new request tells the other person, by name when the house has one: “Oliver 
 
 Continuation, a pause, and a close are all accepted. A member may continue, decline, or close without guilt.
 
-The buttons on the screen today are Accept, Not at this time, Keep in touch, Take a little space, Decline, and Close. The shorter lines stored with the house are still what those buttons send. The words below are the ones those moments should show.
+On a Waiting request the buttons are Accept, Decline, and Not at this time. Decline and Not at this time both close the request. They send different sentences. On an Open conversation the actions are Keep in touch, Take a little space, Mute, and Close. The words below are the ones those moments should show.
 
 To the person declining:
 
@@ -310,15 +326,21 @@ A member becomes visible through a garden they have left open, a waypoint they b
 
 The app does not add followers, following, friend requests, popularity rankings, member scores, suggested friends, online indicators, or a social graph.
 
-That place is called **People Walking Similar Paths**. It is for understanding who is already nearby. It is not a network. A member who has chosen to be visible can be found there through a visible garden, a shared waypoint, a shared seed, support offered, support needed, or other shared participation.
+That place is called **People Walking Similar Paths**. It is a section inside Garden and inside a waypoint. It is not a tab, and it is not a directory of every member.
+
+On Garden it lists people who already share a chair or a seed with the member looking. On a waypoint it lists people sitting in that chair who have chosen to show it. A member who has chosen to be visible can be found through that shared participation: a visible garden, a shared waypoint, a shared seed, support offered, support needed. It is for understanding who is already nearby. It is not a network.
 
 ## Profile visibility
 
 There is no separate public ranking, and no new switch beyond the choices the house already stores.
 
-Visible to members means the garden can be opened, and the parts that member chose to show are shown. Waypoints can be visible or hidden. Location can be visible or hidden. Who may start a conversation is their communication preference.
+Visible to members and open to conversation are separate settings.
 
-Private means they are not offered as someone to write to, and the details they hid stay hidden. Choosing “No private conversations at this time,” hiding waypoints, or hiding location are those choices. Taking space closes new contact for a while.
+Visible to members means the garden can be opened, and the parts that member chose to show are shown. Waypoints can be visible or hidden. Location can be visible or hidden. It does not mean anyone may write.
+
+Open to conversation is the communication preference: anyone, only through a shared context, or no private conversations at this time. A member may be visible and still not accepting private conversations. The garden still opens. Start a conversation is not offered. The screen says a private conversation is not available right now. A visible profile is not permission to write.
+
+Private means the details they hid stay hidden. Choosing “No private conversations at this time,” hiding waypoints, or hiding location are those choices. Taking space closes new contact for a while. Hiding a garden does not stop the member from reading, reflecting, sitting, planting, or speaking.
 
 Participation does not depend on being discoverable. A member can still read, reflect, sit at a waypoint, plant a seed, speak at the Campfire, and tell a story.
 
@@ -328,13 +350,13 @@ The screen is titled **The things the house wants you to see.**
 
 If there is nothing, it says **No notes have been left yet.**
 
-A note uses a real name when the house has one.
+A note uses the person’s name. That is the ordinary case.
 
 Good: “Oliver replied around the Campfire.”  
 Good: “Sara offered support for your Seed.”  
 Good: “Oliver would like to start a conversation.”
 
-When the house has no name it may show, the note still says what happened: “A reply is waiting around the Campfire.” “Support was offered for your Seed.” “A new conversation request is waiting.”
+A generic line is used only when privacy or a missing name genuinely prevents the real one. Then the note still says what happened: “A reply is waiting around the Campfire.” “Support was offered for your Seed.” “A new conversation request is waiting.”
 
 Not used: “A member replied around the Campfire.”  
 Not used: “A member replied.”  
@@ -344,6 +366,10 @@ Not used: “Someone offered support.”
 Never used: the body of a letter, the title of a seed, or a sensitive detail from someone’s life. “I saw your divorce Seed…” is not a note this app will send.
 
 A note answers who, and what happened, without another tap.
+
+A note is marked read when the member chooses Mark read, or when the member opens the item that note points at. Both count. They are the same mark.
+
+Open a Campfire discussion, and the note for that discussion is read. Open a conversation, and the note for that conversation is read. Open the seed support, and the note for that support is read. A note that points somewhere else stays unread. Mark read, on the notes screen, marks the notes listed there.
 
 On this phone, a member can choose which rooms may leave a note: Conversations, Campfire, Waypoints, Seeds, Out There, and Community Notes. Those six switches stay on the device. They do not invent new columns in the database. The house still has its own mute for notices.
 
@@ -355,21 +381,35 @@ A note may be any of these: support for a Seed, a Campfire reply, waypoint activ
 
 ## Optional alerts
 
-This build does not ask for notification permission, does not set a home-screen badge, and does not send a push. The table for a later sender is already on the doorway, and the app does not call it.
+Current build:
 
-If a later build offers alerts, they stay optional. A member turns on only the rooms they want: Conversations, Campfire replies, Waypoint activity, Seed support, Out There responses, and Community Notes.
+No push notifications.  
+No application-icon badge count.
 
-A home-screen count, if one is ever shown, means there is life in the house. It does not mean anyone is falling behind.
+The table for a later sender is already on the doorway. This build does not ask for notification permission, does not register the phone, and does not call that table.
 
-A lock-screen line never includes the letter, a seed description, a support request, or a sensitive personal detail. Good lines: “Oliver replied around the Campfire.” “A new conversation is waiting.” “Someone offered support for your Seed.” The note inside the app still uses the name, as Notes already says. The full letter, and the details of a support request, are not an alert.
+Future build:
+
+Optional push notifications.  
+Optional icon badge count.
+
+Both are controlled by the member. A member turns on only the rooms they want: Conversations, Campfire replies, Waypoint activity, Seed support, Out There responses, and Community Notes. A room left off does not alert and does not add to the count.
+
+A count, if one is ever shown, means there is life in the house. It does not mean anyone is falling behind.
+
+A lock-screen line never includes the letter, a seed description, a support request, or a sensitive personal detail. The line uses the person’s name, the same way a note does: “Oliver replied around the Campfire.” “Sara offered support for your Seed.” A generic line is only for the case where the name cannot be shown: “A new conversation is waiting.” “Support was offered for your Seed.” The full letter, and the details of a support request, are not an alert.
 
 The app does not send “People miss you,” “Come back now,” “You’re missing activity,” “You are missing activity,” or “You haven’t posted.” There is no guilt in an alert.
 
 ## Activity awareness
 
-The app may show a count on the home-screen icon. The count is a quiet signal that new things have happened. It answers “there is life in the house.” It does not answer “you are behind.” It does not introduce urgency.
+Current build: no application-icon badge count.
 
-The count may come from a new conversation request, a new letter, a Campfire reply, waypoint activity, seed support, an Out There reply, or a community note. It follows the same room choices as alerts. A room the member has turned off does not add to the count.
+Future build: an optional icon badge count, turned on by the member, and only for the rooms that member has left on.
+
+The count is a quiet signal that new things have happened. It answers “there is life in the house.” It does not answer “you are behind.” It does not introduce urgency.
+
+The count may come from a new conversation request, a new letter, a Campfire reply, waypoint activity, seed support, an Out There reply, or a community note. A room the member has turned off does not add to the count.
 
 ## Photos
 
@@ -415,7 +455,7 @@ Sign-out drops the token on the device and revokes it on the house.
 | Unsent drafts | Private. Cleared on send, on delete, and on sign-out. |
 | Saved article addresses | Pointers to articles the house already published |
 | Which note rooms are on | The six switches |
-| A reading note, only if the house cannot store it yet | The screen says it is on the phone |
+| A reading note | On this phone first. With the account when the house can keep it. The screen says which. |
 | The last public copy | So the rooms are still readable offline. Private letters are not part of that copy. |
 
 ## Screens
@@ -476,11 +516,11 @@ All of these are under `/api/v1`. Writes that change the community require a sig
 | `POST /skills`, `/same`, `/same/consent` | Skill swaps and SAME |
 | `POST /conversations` | Start a letter. Subject required. |
 | `POST /conversations/message` | Continue one |
-| `POST /conversations/choice` | Accept, decline, keep in touch, or take space |
-| `POST /conversations/flag` | Mute, archive, or close |
+| `POST /conversations/choice` | While Waiting: Accept opens it. Decline and Not at this time both close it, with different sentences. While Open: Keep in touch and Take a little space leave it Open. A reply does not accept a request. |
+| `POST /conversations/flag` | Mute, or Close. Mute leaves the conversation Open. Close sets Closed. |
 | `POST /reports` | Report |
 | `POST /blocks`, `/blocks/remove` | Block and unblock |
-| `POST /notices/read` | Mark notes read |
+| `POST /notices/read` | Mark notes read. A body with an href marks the notes that point at that item. An empty body marks the list. |
 | `POST /pins/hide`, `/pins/reveal` | Hide or restore a welcome |
 | `POST /steward` | Steward actions, refused for everyone else |
 | `POST /sessions/keep` | Keep a chair the house already offered |
@@ -509,6 +549,14 @@ On a phone, `npm start` shows a QR code for Expo Go. `npm run ios` needs a Mac. 
 npm test
 npm run typecheck
 ```
+
+## What a member can do without the machinery
+
+A member should be able to do all of this without knowing how the house is built:
+
+Read an article. Join a discussion. Plant a Seed. Receive support. Discover another visible member. Start a conversation if that person allows it. Accept or decline a request. Close a conversation. Receive a note. Mark it read, by opening it or by saying so. Come back later.
+
+On every conversation the screen says Waiting, Open, or Closed.
 
 ## The role of the app
 

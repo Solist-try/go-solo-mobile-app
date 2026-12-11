@@ -3,13 +3,17 @@ import test from "node:test";
 import {
   bothAgreedToAnotherSession,
   continuationIsNeutral,
+  conversationLife,
+  conversationLifeLabel,
   decideContact,
+  peopleOnSimilarPaths,
   pushCopy,
   redactError,
   sameMessagingReady,
   parseSessionWindow,
   seedAcceptsSupport,
 } from "./policy.ts";
+import type { World } from "./types.ts";
 
 test("contextual contact requires a real shared context", () => {
   const denied = decideContact({
@@ -36,16 +40,27 @@ test("contextual contact requires a real shared context", () => {
 });
 
 test("sharing a waypoint is not enough to start a conversation", () => {
-  const decision = decideContact({
+  const sitting = decideContact({
     viewerId: "a",
     targetId: "b",
     targetPreference: "contextual",
     targetTakingSpace: false,
     viewerBlockedTarget: false,
     targetBlockedViewer: false,
-    contexts: [],
+    contexts: ["waypoint-membership" as never],
   });
-  assert.equal(decision.allowed, false);
+  assert.equal(sitting.allowed, false);
+
+  const discussed = decideContact({
+    viewerId: "a",
+    targetId: "b",
+    targetPreference: "contextual",
+    targetTakingSpace: false,
+    viewerBlockedTarget: false,
+    targetBlockedViewer: false,
+    contexts: ["waypoint-discussion"],
+  });
+  assert.equal(discussed.allowed, true);
 });
 
 test("a block overrides anyone", () => {
@@ -108,6 +123,37 @@ test("a session window has to be chosen, and it has to end", () => {
   assert.ok(ok);
   assert.equal(parseSessionWindow("2026-10-18 10:00", "2026-10-18 11:00", now), null);
   assert.equal(parseSessionWindow("2026-10-18 15:00", "2026-10-20 15:00", now), null);
+});
+
+test("a conversation is waiting, open, or closed", () => {
+  assert.equal(conversationLife("request"), "new");
+  assert.equal(conversationLife("accepted"), "open");
+  assert.equal(conversationLife("closed"), "closed");
+  assert.equal(conversationLifeLabel("new"), "Waiting");
+  assert.equal(conversationLifeLabel("open"), "Open");
+  assert.equal(conversationLifeLabel("closed"), "Closed");
+});
+
+test("similar paths are shared participation, not the whole house", () => {
+  const world = {
+    memberships: [
+      { userId: "a", waypointId: "w1", joinedAt: "" },
+      { userId: "b", waypointId: "w1", joinedAt: "" },
+      { userId: "c", waypointId: "w2", joinedAt: "" },
+    ],
+    userSeeds: [
+      { id: "1", userId: "a", seedId: "s1", status: "active", goal: "", checkIns: [], createdAt: "" },
+      { id: "2", userId: "d", seedId: "s1", status: "active", goal: "", checkIns: [], createdAt: "" },
+    ],
+    profiles: [
+      { id: "b", showWaypoints: true },
+      { id: "c", showWaypoints: true },
+      { id: "h", showWaypoints: false },
+    ],
+  } as unknown as World;
+  world.memberships.push({ userId: "h", waypointId: "w1", joinedAt: "" });
+  const ids = peopleOnSimilarPaths(world, "a");
+  assert.deepEqual(ids.sort(), ["b", "d"]);
 });
 
 test("database failures stay private", () => {

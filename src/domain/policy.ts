@@ -5,6 +5,7 @@ import type {
   NotificationPrefs,
   PrivateSession,
   SeedStatus,
+  World,
 } from "./types";
 
 export type ContactFacts = {
@@ -181,4 +182,37 @@ export function readingCategoryForIntentions(intentions: string[]) {
 
 export function conversationPair(conversation: Pick<Conversation, "requesterId" | "recipientId">, userId: string) {
   return conversation.requesterId === userId || conversation.recipientId === userId;
+}
+
+/** Waiting, Open, or Closed. A pause from an older copy stays Open. */
+export type ConversationLife = "new" | "open" | "closed";
+
+export function conversationLife(status: string): ConversationLife {
+  if (status === "request") return "new";
+  if (status === "accepted" || status === "space") return "open";
+  return "closed";
+}
+
+export function conversationLifeLabel(life: ConversationLife): string {
+  if (life === "new") return "Waiting";
+  if (life === "open") return "Open";
+  return "Closed";
+}
+
+/** People already sharing a chair or a seed with the viewer. Not every member. */
+export function peopleOnSimilarPaths(world: World, viewerId: string): string[] {
+  const chairs = new Set(world.memberships.filter((item) => item.userId === viewerId).map((item) => item.waypointId));
+  const seeds = new Set(world.userSeeds.filter((item) => item.userId === viewerId).map((item) => item.seedId));
+  const ids = new Set<string>();
+  for (const membership of world.memberships) {
+    if (membership.userId === viewerId || !chairs.has(membership.waypointId)) continue;
+    const profile = world.profiles.find((item) => item.id === membership.userId);
+    if (profile && !profile.showWaypoints) continue;
+    ids.add(membership.userId);
+  }
+  for (const seed of world.userSeeds) {
+    if (seed.userId === viewerId || !seeds.has(seed.seedId)) continue;
+    ids.add(seed.userId);
+  }
+  return [...ids];
 }

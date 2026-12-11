@@ -1,9 +1,12 @@
 import { router } from "expo-router";
-import { Body, Card, Empty, Screen, TextLink, Title } from "@/components/ui";
+import { useNoteRead } from "@/components/note-read";
+import { Body, Card, Empty, Muted, Screen, TextLink, Title } from "@/components/ui";
+import { conversationLife, conversationLifeLabel } from "@/domain/policy";
 import { useCommunity } from "@/state/community";
 
 export default function ConversationsTab() {
   const { shell, user, content, nameOf } = useCommunity();
+  useNoteRead("/conversations");
   if (!shell.capabilities.conversations) {
     return (
       <Screen>
@@ -13,7 +16,7 @@ export default function ConversationsTab() {
     );
   }
   const mine = shell.world.conversations.filter(
-    (item) => user && (item.requesterId === user.id || item.recipientId === user.id) && item.status !== "closed",
+    (item) => user && (item.requesterId === user.id || item.recipientId === user.id),
   );
   return (
     <Screen>
@@ -26,6 +29,7 @@ export default function ConversationsTab() {
           <Card key={conversation.id}>
             <Body>{conversation.contextLabel || "A conversation"}</Body>
             <Body>{nameOf(other)}</Body>
+            <Muted>{conversationLifeLabel(conversationLife(conversation.status))}</Muted>
             <TextLink label="Open" onPress={() => router.push(`/conversations/${conversation.id}`)} />
           </Card>
         );

@@ -736,10 +736,16 @@ function api_seed_support(): void
         api_fail(403, 'forbidden', 'A private conversation is not available right now.');
     }
     talk_create('seed', 'growing', $id, (string) $subject['label'], (string) $subject['note'], (int) $user['id'], (int) $subject['other'], $note);
+    $created = one(
+        'SELECT c.id FROM conversations c
+         INNER JOIN conversation_participants p ON p.conversation_id = c.id AND p.user_id = ?
+         WHERE c.opened_by = ? ORDER BY c.id DESC LIMIT 1',
+        [(int) $subject['other'], (int) $user['id']]
+    );
     notify(
         (int) $subject['other'],
         api_named((int) $user['id'], ' offered support for your Seed.', 'Support was offered for your Seed.'),
-        '/conversations'
+        $created ? '/conversations/' . (int) $created['id'] : '/seeds/' . $id
     );
     api_ok(api_shell());
 }
@@ -1354,7 +1360,7 @@ function api_comment(): void
             $href = '/out-there/' . $id;
         } elseif ($commentType === 'waypoint') {
             $line = api_named((int) $user['id'], ' replied in a waypoint discussion.', 'A reply is waiting in a waypoint discussion.');
-            $href = '/waypoints';
+            $href = '/campfire/w-' . $id;
         } else {
             $line = api_named((int) $user['id'], ' replied around the Campfire.', 'A reply is waiting around the Campfire.');
             $href = '/campfire/' . $id;
@@ -1532,6 +1538,10 @@ function api_message(): void
     if (!$conversation || !talk_participant($id, (int) $user['id'])) {
         api_fail(404, 'not_found', 'That conversation is not here.');
     }
+    $talkStatus = talk_status($conversation);
+    if ($talkStatus === 'requested' || $talkStatus === 'declined' || $talkStatus === 'closed') {
+        api_fail(403, 'forbidden', 'This conversation is not open.');
+    }
     if (!talk_can_reply($conversation, (int) $user['id'])) {
         api_fail(403, 'forbidden', 'A private conversation is not available right now.');
     }
@@ -1579,6 +1589,12 @@ function api_conversation_choice(): void
     if ($choice === 'decline' && talk_status($conversation) === 'requested' && (int) $conversation['opened_by'] !== $mine) {
         talk_forget_notes($id);
         exec_sql('UPDATE conversations SET status = ? WHERE id = ?', ['declined', $id]);
+        if (!writing_is_empty($phrase)) {
+            exec_sql(
+                'INSERT INTO conversation_messages (conversation_id, user_id, body, created_at) VALUES (?, ?, ?, NOW())',
+                [$id, $mine, $phrase]
+            );
+        }
         api_ok(api_shell());
     }
     if (!talk_can_reply($conversation, $mine)) {
@@ -1604,7 +1620,7 @@ function api_conversation_flag(): void
     $user = api_member();
     $id = (int) api_text('conversationId', 20);
     $flag = api_text('flag', 20);
-    $map = ['mute' => 'mute', 'unmute' => 'unmute', 'archive' => 'archive', 'restore' => 'restore', 'close' => 'close'];
+    $map = ['mute' => 'mute', 'unmute' => 'unmute', 'close' => 'close'];
     $conversation = talk_load($id);
     if (!$conversation || !isset($map[$flag]) || !talk_participant($id, (int) $user['id'])) {
         api_fail(404, 'not_found', 'That conversation is not here.');
@@ -1664,7 +1680,12 @@ function api_block(bool $block): void
 function api_notices(): void
 {
     $user = api_member();
-    exec_sql('UPDATE notices SET read_at = NOW() WHERE user_id = ? AND read_at IS NULL', [(int) $user['id']]);
+    $href = api_text('href', 255);
+    if ($href !== '') {
+        exec_sql('UPDATE notices SET read_at = NOW() WHERE user_id = ? AND read_at IS NULL AND href = ?', [(int) $user['id'], $href]);
+    } else {
+        exec_sql('UPDATE notices SET read_at = NOW() WHERE user_id = ? AND read_at IS NULL', [(int) $user['id']]);
+    }
     api_ok(api_shell());
 }
 
@@ -2011,9 +2032,9 @@ function api_world(int $viewer): array
         $rooms = q(
             'SELECT c.id FROM conversations c
              JOIN conversation_participants p ON p.conversation_id = c.id
-             WHERE p.user_id = ? AND c.status <> ?
+             WHERE p.user_id = ?
              ORDER BY c.id DESC LIMIT 40',
-            [$viewer, 'declined']
+            [$viewer]
         );
         foreach ($rooms as $room) {
             $loaded = talk_load((int) $room['id']);
@@ -2022,7 +2043,7 @@ function api_world(int $viewer): array
             }
             $other = talk_other((int) $loaded['id'], $viewer);
             $status = talk_status($loaded);
-            $mapped = $status === 'requested' ? 'request' : ($status === 'declined' ? 'declined' : 'accepted');
+            $mapped = $status === 'requested' ? 'request' : (($status === 'declined' || $status === 'closed') ? 'closed' : 'accepted');
             $conversations[] = [
                 'id' => (string) $loaded['id'],
                 'contextType' => 'direct',
@@ -2035,16 +2056,14 @@ function api_world(int $viewer): array
                 'createdAt' => api_time((string) $loaded['created_at']),
                 'updatedAt' => api_time((string) $loaded['created_at']),
             ];
-            if ($status !== 'declined') {
-                foreach (talk_messages((int) $loaded['id']) as $message) {
-                    $messages[] = [
-                        'id' => (string) $message['id'],
-                        'conversationId' => (string) $loaded['id'],
-                        'authorId' => (string) $message['user_id'],
-                        'body' => (string) $message['body'],
-                        'createdAt' => api_time((string) $message['created_at']),
-                    ];
-                }
+            foreach (talk_messages((int) $loaded['id']) as $message) {
+                $messages[] = [
+                    'id' => (string) $message['id'],
+                    'conversationId' => (string) $loaded['id'],
+                    'authorId' => (string) $message['user_id'],
+                    'body' => (string) $message['body'],
+                    'createdAt' => api_time((string) $message['created_at']),
+                ];
             }
             if (!empty($loaded['expires_at'])) {
                 $sessions[] = [

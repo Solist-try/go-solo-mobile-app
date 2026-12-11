@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
+import { useNoteRead } from "@/components/note-read";
 import { Body, Button, Card, ErrorNote, Field, Muted, Screen, TextLink, Title, TopBar } from "@/components/ui";
 import { QuietPhoto } from "@/components/photo";
 import { emptyPhoto, photoHold, PhotoDraft, type PhotoState } from "@/components/photo-draft";
@@ -11,6 +12,7 @@ import { ReportBox } from "@/components/report-box";
 export default function CampfireDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const community = useCommunity();
+  useNoteRead(id ? `/campfire/${id}` : undefined);
   const post = community.shell.world.campfire.find((item) => item.id === id);
   const [reply, setReply] = useState("");
   const [photo, setPhoto] = useState<PhotoState>(emptyPhoto);
